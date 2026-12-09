@@ -1,0 +1,16 @@
+name: Feature request
+description: An idea for Jobtrove
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What is hard or missing in your job search today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: How Jobtrove could help.

@@ -1,8 +1,22 @@
 # Jobtrove
 
+[![CI](https://github.com/max-shlikhta/jobtrove/actions/workflows/ci.yml/badge.svg)](https://github.com/max-shlikhta/jobtrove/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/max-shlikhta/jobtrove/actions/workflows/codeql.yml/badge.svg)](https://github.com/max-shlikhta/jobtrove/actions/workflows/codeql.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+
 A self-hosted job-search tracker: vacancies, interview stages, feedback and reminders in one
 pipeline. It installs as an app (PWA), works on a phone and a computer, in light and dark, in
 Ukrainian and English, and lets AI assistants work with your data through MCP.
+
+![Pipeline](docs/screenshots/board.png)
+
+<table>
+  <tr>
+    <td width="40%"><img src="docs/screenshots/overview.png" alt="Overview" /></td>
+    <td width="40%"><img src="docs/screenshots/vacancy.png" alt="Vacancy in dark mode" /></td>
+    <td width="20%"><img src="docs/screenshots/mobile-board.png" alt="Pipeline on a phone" /></td>
+  </tr>
+</table>
 
 ## Features
 

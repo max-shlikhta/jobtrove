@@ -6,7 +6,7 @@ Thanks for your interest in Jobtrove. Bug reports, ideas and pull requests are w
 
 - For anything larger than a small fix, open an issue first so we can agree on the approach.
 - Security problems: please do not open a public issue. Use GitHub's private vulnerability
-  reporting on this repository instead.
+  reporting on this repository instead (see [SECURITY.md](SECURITY.md)).
 
 ## Setting up
 
