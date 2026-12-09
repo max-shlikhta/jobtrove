@@ -21,12 +21,12 @@ services:
       timeout: 3s
       retries: 30
 
-  # The production copy (npm run prod:up): built image, its own database, ./inbox for vacancies.
-  # Published on this computer only; Tailscale Funnel makes it public.
+  # The production copy: its own database, ./inbox for vacancies. `docker compose up -d` pulls the
+  # released image; `npm run prod:up` builds this folder instead. Published on this computer only.
   app:
     profiles: [prod]
     build: .
-    image: jobtrove-app
+    image: ${JOBTROVE_IMAGE:-ghcr.io/max-shlikhta/jobtrove:latest}
     restart: unless-stopped
     depends_on:
       postgres:
@@ -43,10 +43,11 @@ services:
       start_period: 60s
       retries: 3
 
-  # The public address: a Tailscale node of its own named jobtrove, with Funnel to the app. It exists
-  # only while this container runs, so `npm run prod:down` takes the site off the internet.
+  # Optional public address: a Tailscale node of its own named jobtrove, with Funnel to the app.
+  # Turned on by the tailscale profile (COMPOSE_PROFILES=prod,tailscale in .env). It exists only
+  # while this container runs, so `npm run prod:down` takes the site off the internet.
   tailscale:
-    profiles: [prod]
+    profiles: [tailscale]
     image: tailscale/tailscale:stable
     hostname: jobtrove
     restart: unless-stopped
@@ -66,8 +67,8 @@ services:
       - tailscale_state:/var/lib/tailscale
       - ./deploy/tailscale/serve.json:/config/serve.json:ro
 
-  # A dump of the production database right after start and then every night, into
-  # ../jobtrove-backups next to this folder; two weeks are kept.
+  # A dump of the production database right after start and then every night, into BACKUP_DIR
+  # (../jobtrove-backups next to this folder by default); two weeks are kept.
   backup:
     profiles: [prod]
     image: postgres:17
@@ -83,7 +84,7 @@ services:
     entrypoint: ['/bin/sh', '/scripts/backup-loop.sh']
     volumes:
       - ./scripts/backup:/scripts:ro
-      - ../jobtrove-backups:/backups
+      - ${BACKUP_DIR:-../jobtrove-backups}:/backups
 
 volumes:
   postgres_data:

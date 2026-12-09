@@ -37,8 +37,9 @@ instruction agents get is `agentPrompt.text` in `locales/<lang>.json` (built by 
 ## Two copies of the app
 
 - Development: `npm run dev`, http://localhost:38580, database `jobtrove_dev`, `apps/api/.env`.
-- Production copy: Docker services `app` and `tailscale` (`npm run prod:up` / `prod:down` /
-  `prod:logs`), database `jobtrove`, `.env.production`. The `tailscale` container is the node
+- Production copy: Docker services `app`, `backup` and `tailscale` (`npm run prod:up` / `prod:down` /
+  `prod:logs`), database `jobtrove`, `.env.production`. The owner's `.env` has
+  `COMPOSE_PROFILES=prod,tailscale`; without `tailscale` there the public address does not start. The `tailscale` container is the node
   `jobtrove` and serves https://jobtrove.<tailnet>.ts.net (the real address is in `.env.production`, `APP_URL`) with Funnel only while it runs
   (`deploy/tailscale/serve.json`, key in `.env.tailscale`); the app is also on `127.0.0.1:38590`.
   After changing code, `npm run prod:up` rebuilds it.
