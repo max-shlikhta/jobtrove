@@ -7,8 +7,9 @@ anything written here.
 ## Working with the owner
 
 - Talk to the owner in Ukrainian, briefly and concretely. The UI is Ukrainian only.
-- Start every task on its own branch (`feat/<short-name>`, `fix/<short-name>`) from `main`; leave
-  changes uncommitted for review unless asked to commit. Never push to `main` or merge yourself.
+- Start every task on its own branch (`feat/<short-name>`, `fix/<short-name>`) from `develop`; leave
+  changes uncommitted for review unless asked to commit. Pull requests go into `develop`; the owner
+  merges `develop` into `main` for a release. Never push to `develop` or `main`, never merge yourself.
 - Do only the agreed task; propose the next step and wait. Never claim a check passed unless it ran.
 
 ## Adding a vacancy from a link

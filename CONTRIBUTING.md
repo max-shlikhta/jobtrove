@@ -16,7 +16,9 @@ against the `jobtrove_test` database that `npm run db:up` creates.
 
 ## Branches and commits
 
-- Branch from `main`: `feat/<short-name>` or `fix/<short-name>`.
+- `main` holds released code; `develop` is where work is integrated.
+- Branch from `develop` (`feat/<short-name>` or `fix/<short-name>`) and open the pull request
+  into `develop`. `develop` is merged into `main` for a release.
 - Keep commits focused, with a one-line message in the imperative mood
   (`Add calendar feed for next steps`).
 - One topic per pull request; describe what changes for the user and how you checked it.
