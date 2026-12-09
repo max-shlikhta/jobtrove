@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+.next/
+out/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+!.env.production.example
+!.env.tailscale.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Coverage
+coverage/
+
+# Temporary
+tmp/
+temp/
+
+# Turbo
+.turbo/
+
+# Misc
+*.tsbuildinfo
+next-env.d.ts
+
+# Uploaded media
+apps/api/storage/
+
+# Local photo fixtures may contain personal data (GPS)
+apps/api/test/fixtures/
+
+# Vacancy files: personal data, processed by the running app
+inbox/*
+!inbox/README.md
+
+# Development vacancy files (INBOX_DIR in apps/api/.env)
+inbox-dev/
+
+# Local Claude Code settings
+.claude/settings.local.json

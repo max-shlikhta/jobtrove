@@ -1,0 +1,42 @@
+{
+  "name": "jobtrove",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/start.mjs --dev",
+    "build": "npm run build --workspaces --if-present",
+    "start": "node scripts/start.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspaces --if-present",
+    "check": "npm run format:check && npm run typecheck && npm run lint && npm run test",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "prod:up": "docker compose --profile prod up -d --build --wait",
+    "prod:down": "docker compose --profile prod stop app tailscale",
+    "prod:logs": "docker compose --profile prod logs -f app tailscale",
+    "db:migrate": "npm run db:migrate -w @jobtrove/api",
+    "db:migrate:undo": "npm run db:migrate:undo -w @jobtrove/api",
+    "db:migrate:status": "npm run db:migrate:status -w @jobtrove/api",
+    "db:migration:new": "npm run db:migration:new -w @jobtrove/api --",
+    "user:create": "npm run user:create -w @jobtrove/api --"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

@@ -1,0 +1,90 @@
+# Every value comes from the root .env (see .env.example), which Docker Compose reads on its own.
+name: jobtrove
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - '${POSTGRES_BIND:?Set POSTGRES_BIND in .env}:${POSTGRES_PORT:?Set POSTGRES_PORT in .env}:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # The test database (jobtrove_test) is made on first start next to the main one.
+      - ./scripts/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # The production copy (npm run prod:up): built image, its own database, ./inbox for vacancies.
+  # Published on this computer only; Tailscale Funnel makes it public.
+  app:
+    profiles: [prod]
+    build: .
+    image: jobtrove-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env.production
+    ports:
+      - '127.0.0.1:${APP_PORT:-38590}:38580'
+    volumes:
+      - ./inbox:/app/inbox
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:38581/health >/dev/null || exit 1']
+      interval: 10s
+      timeout: 3s
+      start_period: 60s
+      retries: 3
+
+  # The public address: a Tailscale node of its own named jobtrove, with Funnel to the app. It exists
+  # only while this container runs, so `npm run prod:down` takes the site off the internet.
+  tailscale:
+    profiles: [prod]
+    image: tailscale/tailscale:stable
+    hostname: jobtrove
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      TS_HOSTNAME: jobtrove
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: 'true'
+      TS_SERVE_CONFIG: /config/serve.json
+    # TS_AUTHKEY, see .env.tailscale.example.
+    env_file:
+      - path: .env.tailscale
+        required: false
+    volumes:
+      - tailscale_state:/var/lib/tailscale
+      - ./deploy/tailscale/serve.json:/config/serve.json:ro
+
+  # A dump of the production database right after start and then every night, into
+  # ../jobtrove-backups next to this folder; two weeks are kept.
+  backup:
+    profiles: [prod]
+    image: postgres:17
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env.production
+    environment:
+      TZ: Europe/Kyiv
+      KEEP_DAYS: '14'
+      BACKUP_HOUR: '3'
+    entrypoint: ['/bin/sh', '/scripts/backup-loop.sh']
+    volumes:
+      - ./scripts/backup:/scripts:ro
+      - ../jobtrove-backups:/backups
+
+volumes:
+  postgres_data:
+  tailscale_state:

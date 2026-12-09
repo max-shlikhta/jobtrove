@@ -1,0 +1,135 @@
+# Jobtrove
+
+A self-hosted job-search tracker: vacancies, interview stages, feedback and reminders in one
+pipeline. It installs as an app (PWA), works on a phone and a computer, in light and dark, in
+Ukrainian and English, and lets AI assistants work with your data through MCP.
+
+## Features
+
+- **Pipeline.** Stages side by side on a computer (drag a card to move it), one stage at a time on
+  a phone.
+- **Vacancy.** Details, stack and requirements, salary, the next step with its date, a timeline
+  (stage changes, interviews with a rating and what was asked, messages, test tasks), notes,
+  contacts and files.
+- **Overview.** Active processes, applications this week against a goal, conversion to
+  interviews, response time, a 30-day funnel, what needs attention and what is coming.
+- **Search.** Across vacancies, notes, contacts and the timeline, tolerant of the wrong
+  keyboard layout.
+- **Calendar.** Interviews, test tasks and next steps as an ICS feed for any calendar app.
+- **Reminders in Telegram** through your own bot.
+- **Accounts.** Email and password with optional two-factor authentication, or Google. Every
+  user sees only their own data; isolation is enforced in the database schema.
+- **AI integrations.** An MCP server (OAuth or a personal key), a REST API for agents with a
+  public OpenAPI description, and an inbox folder that turns JSON files into vacancies.
+
+## Stack
+
+| Part     | Technology                                                           |
+| -------- | -------------------------------------------------------------------- |
+| API      | Node.js 24, Express 5, Sequelize 6, PostgreSQL 17, Zod 4             |
+| Web      | Next.js 16, React 19, Tailwind CSS 4, next-intl                      |
+| AI       | Model Context Protocol SDK (Streamable HTTP), OpenAPI 3              |
+| Tests    | `node:test` integration tests against a real PostgreSQL database     |
+| Delivery | Docker Compose; optional public address through Tailscale Funnel     |
+| Tooling  | npm workspaces, TypeScript 6 (ESM), ESLint, Prettier, GitHub Actions |
+
+## Quick start
+
+You need Node.js 24 (22.13+) and Docker.
+
+```sh
+cp .env.example .env                    # database container settings
+cp apps/api/.env.example apps/api/.env  # then set AUTH_SECRET (the command is in the file)
+npm install
+npm run db:up                           # PostgreSQL in Docker, with jobtrove_dev and jobtrove_test
+npm run dev                             # migrations, API and web app
+```
+
+Open http://localhost:38580 and create an account.
+
+## Running it for real (Docker)
+
+The production copy runs from a built image with its own database and secret, next to the
+development one.
+
+```sh
+cp .env.example .env
+cp .env.production.example .env.production   # set APP_URL and a new AUTH_SECRET
+npm run prod:up                              # build and start the app (migrations run on start)
+```
+
+The app listens on `127.0.0.1:38590`. A nightly `pg_dump` goes to `../jobtrove-backups`, two
+weeks are kept. After a code change, `npm run prod:up` rebuilds and restarts it.
+
+### Public address with Tailscale Funnel (optional)
+
+```sh
+cp .env.tailscale.example .env.tailscale     # TS_AUTHKEY: an auth key, Ephemeral off
+npm run prod:up                              # the app and a Tailscale node named jobtrove
+npm run prod:down                            # stop both: the address leaves the internet
+```
+
+The `tailscale` container serves the app at `https://jobtrove.<tailnet>.ts.net` only while it
+runs. It keeps its identity in the `tailscale_state` volume, so the key is used once; turn off
+key expiry for the machine in the Tailscale admin console.
+
+### Google sign-in (optional)
+
+Create an OAuth client of type "Web application" in Google Cloud Console with the redirect URI
+`<APP_URL>/api/v1/auth/google/callback` for every address that signs in, then set
+`GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `apps/api/.env` (development) or
+`.env.production`. The button appears on the sign-in page by itself.
+
+## AI and MCP
+
+Each user creates a personal key in the **AI integrations** section. Only its SHA-256 is stored.
+
+- **MCP server** at `/api/v1/mcp` (Streamable HTTP, stateless). Clients that support OAuth sign
+  in by themselves; others send the key as a bearer token. Tools: `list_stages`,
+  `search_vacancies`, `get_vacancy`, `preview_link`, `add_vacancy_from_url`, `add_vacancy`,
+  `update_vacancy`, `move_vacancy`, `add_note`.
+- **Agent API** at `/api/v1/agent`, described by `/api/v1/agent/openapi.json` (request bodies
+  are generated from the Zod schemas). It never accepts the browser session and cannot delete
+  anything.
+- **Inbox.** A JSON file dropped into `inbox/` becomes a vacancy within seconds; see
+  [inbox/README.md](inbox/README.md).
+
+## Commands
+
+| Command                                                     | What it does                                        |
+| ----------------------------------------------------------- | --------------------------------------------------- |
+| `npm run dev`                                               | API and web app with auto-reload                    |
+| `npm run check`                                             | Formatting, types, lint and the API tests           |
+| `npm run build` then `npm start`                            | A production build without Docker                   |
+| `npm run db:up` / `npm run db:down`                         | Start or stop PostgreSQL                            |
+| `npm run db:migration:new -- <name>`                        | A new migration                                     |
+| `npm run prod:up` / `prod:down` / `prod:logs`               | The Docker copy                                     |
+| `JOBTROVE_PASSWORD=… npm run user:create -- <email> [name]` | An account when sign-up is closed (`SIGNUP=closed`) |
+
+## Project layout
+
+```
+apps/api/src
+  modules/<name>/   model, schema (Zod), service, controller, routes
+  database/         Sequelize models and migrations (raw SQL for composite keys)
+  shared/           errors, request parsing, cookies, security
+apps/web/src
+  app/              pages: (app)/ for signed-in ones, login, register
+  components/       shell, cards, forms, UI kit (no component library)
+  lib/              API client, types mirroring the API, formatting, theme, PWA
+locales/            uk and en texts
+inbox/              vacancy files waiting to be imported (kept out of git)
+```
+
+Every table a user owns has `user_id NOT NULL` and `UNIQUE (user_id, id)`; children point at
+their parent with a composite foreign key, so data cannot cross accounts. Every service reads by
+user, and every user-owned entity has a test that another account can neither see nor change it.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE). If you run a modified Jobtrove as a network
+service, you must offer its source code to its users.

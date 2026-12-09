@@ -1,0 +1,1417 @@
+{
+  "meta": {
+    "name": "English"
+  },
+  "stages": {
+    "saved": "Saved",
+    "applied": "Applied",
+    "screening": "Screening",
+    "technical": "Technical",
+    "test_task": "Test task",
+    "final": "Final",
+    "offer": "Offer",
+    "rejected": "Rejected",
+    "archived": "Archive"
+  },
+  "server": {
+    "telegram": {
+      "connected": "Jobtrove is connected. Reminders about interviews and steps will come here an hour before them, plus a short plan of the day at 9:00.",
+      "test": "A test from Jobtrove: reminders will come here.",
+      "soon": "In {minutes} min: {title}",
+      "who": "With: {people}",
+      "digest": "Today in Jobtrove:"
+    },
+    "calendar": {
+      "applied": "Application",
+      "nextStep": "Next step",
+      "types": {
+        "interview": "Interview",
+        "task": "Test task",
+        "message": "Message",
+        "offer": "Offer",
+        "rejection": "Rejection",
+        "applied": "Application",
+        "next_step": "Step",
+        "other": "Event"
+      }
+    },
+    "export": {
+      "sheet": "Vacancies",
+      "columns": {
+        "company": "Company",
+        "title": "Position",
+        "stage": "Stage",
+        "salaryMin": "Salary from",
+        "salaryMax": "Salary to",
+        "currency": "Currency",
+        "period": "Period",
+        "format": "Format",
+        "location": "City",
+        "seniority": "Level",
+        "stack": "Stack",
+        "source": "Source",
+        "nextStep": "Next step",
+        "nextStepAt": "Step date",
+        "savedAt": "Saved",
+        "appliedAt": "Applied",
+        "stageChangedAt": "Stage changed",
+        "url": "Link"
+      },
+      "formats": {
+        "remote": "Remote",
+        "hybrid": "Hybrid",
+        "office": "Office"
+      },
+      "periods": {
+        "month": "month",
+        "year": "year",
+        "hour": "hour"
+      }
+    },
+    "apiToken": {
+      "defaultName": "AI agent",
+      "appName": "AI app"
+    }
+  },
+  "app": {
+    "description": "Vacancies, interview stages and applications in one pipeline"
+  },
+  "language": {
+    "label": "Language",
+    "title": "Interface language"
+  },
+  "format": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "yesterday": "yesterday",
+    "dayAtTime": "{day}, {time}",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
+    "justNow": "just now",
+    "minutesAgo": "{minutes} min ago",
+    "hoursAgo": "{hours} h ago",
+    "inHoursMinutes": "in {hours} h {minutes} min",
+    "inHours": "in {hours} h",
+    "inMinutes": "in {minutes} min",
+    "salaryFrom": "from {amount}",
+    "salaryTo": "up to {amount}",
+    "per": {
+      "year": "{salary} / year",
+      "hour": "{salary} / hour"
+    },
+    "workFormats": {
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "office": "Office"
+    },
+    "bytes": "{size} B",
+    "kilobytes": "{size} KB",
+    "megabytes": "{size} MB",
+    "more": "{count} more"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again",
+    "network": "No connection to the server",
+    "validation": "Check the form fields",
+    "field": "Check this field",
+    "api": {
+      "wrongPassword": "Wrong email or password",
+      "emailTaken": "An account with this email already exists",
+      "signupClosed": "Sign-up is closed",
+      "duplicateVacancy": "This vacancy is already in your pipeline",
+      "wrongCurrentPassword": "The current password is wrong",
+      "tooManyAttempts": "Too many attempts. Try again in 15 minutes",
+      "notSignedIn": "Your session has ended, please sign in again",
+      "telegramToken": "Telegram does not know this token. Copy it from @BotFather again",
+      "telegramStart": "First write /start to the bot, then press “Check”",
+      "telegramNoToken": "Add the bot token first",
+      "telegramDown": "Telegram did not answer. Please try again",
+      "wrongCode": "The code is wrong or already used",
+      "codeExpired": "The code has expired, please sign in again",
+      "twoFactorOn": "Two-factor sign-in is already on",
+      "connectExpired": "The connection request has expired. Start connecting again in your AI app",
+      "tooManyKeys": "You can have up to 10 keys. Revoke one you no longer need first"
+    },
+    "google": {
+      "no_account": "There is no account with this Google email, and sign-up is closed",
+      "email_not_verified": "The Google email is not verified",
+      "linked_to_another_google_account": "This account is already linked to another Google account",
+      "access_denied": "Google sign-in was cancelled",
+      "failed": "Could not sign in with Google. Please try again"
+    }
+  },
+  "events": {
+    "types": {
+      "created": "Added",
+      "stage": "New stage",
+      "applied": "Application sent",
+      "interview": "Interview",
+      "message": "Message",
+      "task": "Test task",
+      "offer": "Offer",
+      "rejection": "Rejection",
+      "other": "Event"
+    },
+    "stageTitle": "Stage: {name}",
+    "added": "Added to the pipeline",
+    "addedByClaude": "Added by Claude",
+    "addedByAgent": "Added by an AI agent",
+    "agent": "AI agent"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "home": "To the pipeline"
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Sign up",
+    "eyebrow": "Job search tracker",
+    "pitchTitle": "Every application in its place, all the way to the offer.",
+    "pitchText": "Vacancies, interview stages, applications and reminders in one pipeline. Drop a link and we fill in the rest.",
+    "phonePitch": "Vacancies, interviews and reminders in one pipeline. Drop a link, we fill in the rest.",
+    "features": {
+      "pipeline": {
+        "title": "A pipeline from applying to the offer",
+        "text": "Every vacancy at its stage, with its history, notes and contacts.",
+        "short": "Pipeline"
+      },
+      "agent": {
+        "title": "An AI agent fills in the card",
+        "text": "Send the link to Claude or ChatGPT, and the vacancy appears by itself.",
+        "short": "AI agent"
+      },
+      "reminders": {
+        "title": "Reminders on time",
+        "text": "Telegram writes an hour before an interview and every morning at 9:00.",
+        "short": "Reminders"
+      }
+    },
+    "previewTitle": "Your pipeline",
+    "previewGoal": "3 of 5 applications this week",
+    "sampleInterview": "Technical interview",
+    "sampleOffer": "Offer",
+    "sampleApplied": "Applied",
+    "codeTitle": "Confirmation code",
+    "registerHeading": "Create an account",
+    "codeLead": "Two-factor sign-in is on for your account.",
+    "loginLead": "Pick up where you left off.",
+    "registerLead": "Your job-search pipeline in a minute.",
+    "codeLabel": "Code from the app",
+    "codeHint": "Six digits from Google Authenticator, 1Password or another app",
+    "confirm": "Confirm",
+    "otherWay": "Sign in another way",
+    "googleLogin": "Sign in with Google",
+    "googleRegister": "Continue with Google",
+    "orEmail": "or with email",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 10 characters",
+    "login": "Sign in",
+    "noAccount": "No account?",
+    "haveAccount": "Already have an account?",
+    "create": "Create one",
+    "trust": "Two-factor sign-in and data export any time"
+  },
+  "nav": {
+    "tagline": "Job search",
+    "overview": "Overview",
+    "board": "Pipeline",
+    "allVacancies": "All vacancies",
+    "all": "All",
+    "calendar": "Calendar",
+    "rejected": "Rejections",
+    "archive": "Archive",
+    "home": "Jobtrove: home",
+    "sections": "Sections",
+    "lists": "Lists",
+    "helpSection": "Help",
+    "help": "Help",
+    "profile": "Profile",
+    "ai": "AI integrations",
+    "agentTip": "Send a link to your AI agent and it creates the card in a minute.",
+    "agentConnect": "Connect an agent",
+    "agentOn": "AI agent connected",
+    "agentOnText": "Send it links to vacancies: the cards appear by themselves.",
+    "signOut": "Sign out",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "search": "Search",
+    "addByLink": "Add by link",
+    "loading": "Loading",
+    "scrollUp": "Scroll the menu up",
+    "scrollDown": "Scroll the menu down"
+  },
+  "goal": {
+    "title": "Weekly goal",
+    "progress": "{applied} of {goal} applications",
+    "streak": "{count, plural, one {# week} other {# weeks}} in a row on target",
+    "left": "{count, plural, one {# application} other {# applications}} to go",
+    "reached": "This week’s goal is reached",
+    "short": "{applied} of {goal}"
+  },
+  "theme": {
+    "toLight": "Light theme",
+    "toDark": "Dark theme"
+  },
+  "install": {
+    "title": "Install the app",
+    "lead": "Jobtrove on your phone’s screen, in its own window",
+    "gotIt": "Got it",
+    "steps": {
+      "appleShare": "Tap “Share” in Safari’s toolbar (it may hide in the “···” menu).",
+      "appleHome": "Choose “Add to Home Screen”. If you don’t see it, scroll the list down.",
+      "appleAdd": "Tap “Add”: Jobtrove appears on the screen like an app.",
+      "androidMenu": "Open the browser menu “⋮”: in Chrome it is at the top right.",
+      "androidInstall": "Choose “Install app” or “Add to Home screen”: the name depends on the browser.",
+      "androidConfirm": "Confirm: Jobtrove appears on the screen like an app and in the “Share” menu.",
+      "openSafari": "Open this page in Safari: in this app’s menu, choose to open it in the browser.",
+      "openChrome": "Open this page in Chrome: in this app’s menu, choose to open it in the browser."
+    }
+  },
+  "attention": {
+    "overdue": "Step overdue",
+    "overdueAt": "Step overdue: {when}",
+    "silent": "No answer for {days}",
+    "notApplied": "Saved {ago}, not applied yet",
+    "bell": "Notifications",
+    "bellCount": "Notifications: {count}",
+    "title": "Needs attention",
+    "empty": "All under control."
+  },
+  "help": {
+    "topics": [
+      {
+        "id": "start",
+        "title": "How it all works",
+        "intro": "Jobtrove collects every vacancy that caught your eye and takes it through stages: from “Saved” to the offer. Every move and event is recorded with its date, so you can see where things got stuck and how long the search takes.",
+        "steps": [
+          {
+            "text": "Add a vacancy: by link, with a button from the browser or through an AI agent.",
+            "link": {
+              "label": "How to add",
+              "href": "#add"
+            }
+          },
+          {
+            "text": "Move it through the pipeline: drag the card or press the next-stage button on the vacancy page.",
+            "link": {
+              "label": "To the pipeline",
+              "href": "/board"
+            }
+          },
+          {
+            "text": "Record interviews, next steps, contacts and notes on the vacancy page: that way nothing gets lost."
+          },
+          {
+            "text": "Jobtrove opens on the “Overview”: it shows what needs your attention today and how the search is going overall.",
+            "link": {
+              "label": "To the overview",
+              "href": "/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "add",
+        "title": "Add a vacancy",
+        "intro": "A vacancy can be added in one of four ways. All of them open the same form or create the card right away.",
+        "steps": [
+          {
+            "text": "The “Add by link” button (on a phone, the blue “+” at the bottom): paste the link and Jobtrove reads the vacancy page. It fills only empty fields and only with what the page itself shows. Fill in the rest or leave it empty."
+          },
+          {
+            "text": "Send the link to your AI agent: the card appears with the requirements, stack and salary already filled in.",
+            "link": {
+              "label": "How to connect an agent",
+              "href": "#agents"
+            }
+          },
+          {
+            "text": "The “Save to Jobtrove” button on the bookmarks bar: press it on a vacancy page and Jobtrove opens with that link.",
+            "link": {
+              "label": "Get the button in the profile",
+              "href": "/profile"
+            }
+          },
+          {
+            "text": "On Android, install Jobtrove as an app: it appears in the browser’s “Share” menu.",
+            "link": {
+              "label": "How to install",
+              "href": "#install"
+            }
+          }
+        ],
+        "note": "A new vacancy goes to the first stage unless you chose another. The “+” next to a column’s name on the pipeline adds straight into that stage."
+      },
+      {
+        "id": "board",
+        "title": "Pipeline",
+        "intro": "All active vacancies laid out by stage. Each column is a stage, each card a vacancy with its company, salary and what is happening with it now.",
+        "steps": [
+          {
+            "text": "Drag a card to another column to change its stage. A blue line shows exactly where it will land."
+          },
+          {
+            "text": "Drag a card up or down within the same column to set priorities: the more important ones on top. The order is kept."
+          },
+          {
+            "text": "A new vacancy and one just moved from another stage go to the top of the column until you put them elsewhere."
+          },
+          {
+            "text": "To close a vacancy, drag the card onto “Rejected” or “Archive” above the columns."
+          },
+          {
+            "text": "Search and filters by format, source and salary narrow what you see. Cards hidden by a filter keep their place in the column."
+          },
+          {
+            "text": "On a phone the stages come one at a time: pick a stage in the row at the top. The stage is changed on the vacancy page."
+          }
+        ],
+        "note": "Dragging works on a computer. The strip with stages at the top shows how many vacancies each has and takes you to the column."
+      },
+      {
+        "id": "vacancy",
+        "title": "Vacancy page",
+        "intro": "Everything about one vacancy: where it is now, what to do next, what has happened and with whom.",
+        "steps": [
+          {
+            "text": "The blue button at the top moves it to the next stage. You can also press the circle you need in the row of stages."
+          },
+          {
+            "text": "The pencil under a stage’s date corrects when it really happened: for example, if you applied a week ago but added the vacancy today."
+          },
+          {
+            "text": "“Next step”: what to do and when. A step with a date appears in the calendar, and an overdue one in the “Overview” among what needs attention."
+          },
+          {
+            "text": "“Preparation”: your own to-do list for this vacancy and ideas on what to prepare for the current stage."
+          },
+          {
+            "text": "The “Timeline” keeps the whole history. The “+ Event” button adds an interview, test task or call with a date: they go to the calendar too."
+          },
+          {
+            "text": "“Feedback after interviews”: what they asked and how it went, rated from 1 to 5. “Notes”, “Contacts” and “What I sent” (CV, letters) are next to it."
+          },
+          {
+            "text": "The “…” button edits the vacancy, moves it to “Rejected” or “Archive”, or deletes it completely. “Original” opens the vacancy page on its site."
+          }
+        ],
+        "note": "Records of stage changes cannot be deleted, so the history stays true. Their date can be corrected, but not into the future."
+      },
+      {
+        "id": "vacancies",
+        "title": "All vacancies",
+        "intro": "A table of all vacancies, closed ones included, to find, compare and export them.",
+        "steps": [
+          {
+            "text": "Tabs at the top: “Active”, “Rejected”, “Archive” or “All”."
+          },
+          {
+            "text": "Filters by stage, source, format and salary. Press a column header to sort."
+          },
+          {
+            "text": "Tick rows to move them together to another stage or to compare two to four vacancies side by side."
+          },
+          {
+            "text": "“Excel” exports exactly the rows you see now."
+          }
+        ]
+      },
+      {
+        "id": "overview",
+        "title": "Overview",
+        "intro": "How the search is going: what awaits you today, what needs attention and the numbers for recent weeks.",
+        "steps": [
+          {
+            "text": "Four numbers at the top: active processes, applications this week against the goal, the share of applications that reached an interview, and how many days on average you wait for the first answer. The line next to each is the last 8 weeks."
+          },
+          {
+            "text": "The “Pipeline” shows how many vacancies reached each stage in 7 days, 30 days or all time, and what share moved on from the previous one."
+          },
+          {
+            "text": "“Needs attention”: an overdue next step, an application with no answer for 7 days or more, a saved vacancy without an application for 3 days or more. The buttons next to them sort it out at once."
+          },
+          {
+            "text": "“Coming up” is the events and steps ahead. “Sources” is where things more often get to an interview and an offer."
+          }
+        ]
+      },
+      {
+        "id": "calendar",
+        "title": "Calendar",
+        "intro": "Interviews, test tasks, next steps and applications by day. An event’s colour is the colour of its vacancy’s stage.",
+        "steps": [
+          {
+            "text": "Switch between “Week”, “Month” and “List”. “Today” brings you back to the current date."
+          },
+          {
+            "text": "Next to the calendar is what is on today and later this week; on a phone, the events of the chosen day are under the calendar. Press an event to open its vacancy."
+          },
+          {
+            "text": "“Events in your calendar”: copy the link and subscribe to it in Google or Apple Calendar. Interviews appear there by themselves, with a reminder an hour before."
+          }
+        ],
+        "note": "The “New” button creates a different link and the old one stops working. Useful if the link ended up in the wrong place."
+      },
+      {
+        "id": "telegram",
+        "title": "Telegram reminders",
+        "intro": "Your own Telegram bot reminds you of interviews and steps. Connect it in the profile whenever you like.",
+        "steps": [
+          {
+            "text": "Create a bot in @BotFather with the /newbot command and copy the token it gives you."
+          },
+          {
+            "text": "Paste the token into “Telegram reminders” in the profile and press “Connect the bot”.",
+            "link": {
+              "label": "To the profile",
+              "href": "/profile"
+            }
+          },
+          {
+            "text": "Open your bot, press “Start”, come back and press “Check”."
+          },
+          {
+            "text": "From then on the bot writes an hour before an interview or next step, and at 9:00 Kyiv time with the plan for the day."
+          }
+        ],
+        "note": "“Send a test” sends a trial message. “Disconnect” turns reminders off and forgets the token."
+      },
+      {
+        "id": "agents",
+        "title": "AI agents",
+        "intro": "Vacancies don’t have to be added by hand: any AI agent that can make web requests (Claude, ChatGPT, Gemini, Cursor) works with your pipeline itself. You send it a link and it adds the vacancy with the fields already filled in. It also finds vacancies, moves them through stages, writes notes and changes the next step. An agent can be connected in two ways: as a connector (Claude, ChatGPT — by signing in and pressing “Allow”) or with a key — a long string like ofl_… that Jobtrove generates itself (Claude Code, Cursor, Codex, any agent with web requests).",
+        "steps": [
+          {
+            "text": "Claude (website, app, phone): Settings → Connectors → “Add custom connector”. Paste the address from “AI integrations” → “MCP connector” (it ends in /api/v1/mcp) and press “Connect”. Jobtrove opens asking “Claude requests access”: press “Allow”. No key needs copying.",
+            "link": {
+              "label": "Get the address",
+              "href": "/integrations"
+            }
+          },
+          {
+            "text": "ChatGPT: Settings → Apps → Advanced settings → turn on developer mode, then “Create app”. Paste the same address, choose OAuth sign-in and allow access in Jobtrove. Developer mode is not available on every plan."
+          },
+          {
+            "text": "Claude Code: run claude mcp add --transport http jobtrove <address> and type /mcp in Claude Code to sign in. Or add the key as a header: --header \"Authorization: Bearer <key>\"."
+          },
+          {
+            "text": "Other agents: open the “AI integrations” section in the menu and press “Create a key”. There is nothing to make up: the key is generated by itself. The “Label” field is optional; it only helps to tell keys apart if you have several agents (for example, “Claude” and “ChatGPT”).",
+            "link": {
+              "label": "Open integrations",
+              "href": "/integrations"
+            }
+          },
+          {
+            "text": "Right away, press “Copy the instruction for AI”. It is a ready text for the agent: Jobtrove’s address, your key and the rules (make nothing up, don’t add a vacancy twice, delete nothing). The key itself is shown only once. If you lose it, just create a new one."
+          },
+          {
+            "text": "Paste the instruction to the agent. In Claude or ChatGPT — as the first message in a chat or in the project instructions, so it works in every conversation. In Claude Code, Codex or Cursor — as the first message or into the project’s instructions file."
+          },
+          {
+            "text": "Send the agent links to vacancies: “add this vacancy”. It checks that it isn’t there yet and adds it to the first stage. The card on the pipeline is marked “Added by an AI agent”."
+          },
+          {
+            "text": "Ask for other things too: “I applied to the Fieldnote vacancy yesterday”, “add a note about the call with the recruiter”, “which React vacancies do I have at screening”. The agent answers and gives a link to the card."
+          },
+          {
+            "text": "To take access away from an agent, press the bin next to its key in the profile. Claude and ChatGPT connectors are there too, marked “Connected as a connector”. The key stops working at once. Under each key you can see when it was last used."
+          }
+        ],
+        "note": "The agent sees and changes only your vacancies and cannot delete anything. Jobtrove keeps only a fingerprint of the key, so even with the database it cannot be used. Keep the key like a password: don’t publish it or share it."
+      },
+      {
+        "id": "profile",
+        "title": "Profile and settings",
+        "intro": "Your goal, stage names, appearance, language and account security.",
+        "steps": [
+          {
+            "text": "“Weekly goal”: how many applications a week you want to send. Progress is shown in the side menu and in the “Overview”."
+          },
+          {
+            "text": "“Pipeline stages”: name the stages your own way. The order of stages and what they mean don’t change. A stage you haven’t renamed is called in the interface language."
+          },
+          {
+            "text": "“Appearance”: light, dark or as in the system, and the interface language. The language is kept in the profile, so it applies on all your devices, in Telegram reminders, the calendar and Excel. You can switch it in the menu too."
+          },
+          {
+            "text": "“Security”: changing the password signs all other devices out of the account. “Two-factor sign-in” adds a code from your phone.",
+            "link": {
+              "label": "About two-factor sign-in",
+              "href": "#two-factor"
+            }
+          },
+          {
+            "text": "“App and data”: all vacancies in Excel, installing Jobtrove as an app, signing out."
+          }
+        ]
+      },
+      {
+        "id": "two-factor",
+        "title": "Two-factor sign-in",
+        "intro": "Optional protection: after the password or Google sign-in, Jobtrove also asks for six digits from an app on your phone.",
+        "steps": [
+          {
+            "text": "In the profile, under “Two-factor sign-in”, press “Set up”."
+          },
+          {
+            "text": "Scan the QR code in Google Authenticator, 1Password or another code app. Or enter the key by hand."
+          },
+          {
+            "text": "Enter the six digits the app shows and press “Turn on”."
+          }
+        ],
+        "note": "You can turn it off in the same place, with a code from the same app. The code changes every half a minute, and each one works only once."
+      },
+      {
+        "id": "search",
+        "title": "Search",
+        "intro": "One window to find a vacancy, note, contact, event or an answer in the help, go to a page or take an action. A result opens where it stands, with the words found highlighted, like a phone’s settings search.",
+        "steps": [
+          {
+            "text": "Press ⌘K on a Mac or Ctrl K on Windows, “/” outside input fields, the magnifier at the top on a phone, or Enter in the search field."
+          },
+          {
+            "text": "Type a few words in any order: what contains every one of them is found. A typo, a word typed on the wrong keyboard layout (“куфсе” for “react”) or a name in Cyrillic (“телеграм”) are found too."
+          },
+          {
+            "text": "It searches the title, company, stack, city, level, source and next step, as well as notes, contacts, timeline events, the description, requirements and the help."
+          },
+          {
+            "text": "An empty window shows recently opened vacancies, and on a vacancy page also actions with it: move to another stage, open the posting."
+          },
+          {
+            "text": "The field on the pipeline and in the table filters right on the page and highlights what it found. Next to it are filters: format, source, salary from and to, level, when added, how long without movement.",
+            "link": {
+              "label": "To the table",
+              "href": "/vacancies"
+            }
+          }
+        ]
+      },
+      {
+        "id": "install",
+        "title": "Jobtrove as an app",
+        "intro": "Jobtrove can be installed on a phone or computer: it then opens in its own window, like a regular program.",
+        "steps": [
+          {
+            "text": "On a phone: in the “☰” menu press “Install the app” and follow the steps it shows. On a computer: in the profile, under “App and data”, press “Install” if the browser offers it."
+          },
+          {
+            "text": "On an iPhone: open Jobtrove in Safari, “Share” → “Add to Home Screen”."
+          },
+          {
+            "text": "On Android, once installed, Jobtrove appears in the “Share” menu: that way you can send it a vacancy from any browser."
+          }
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "question": "My agent says it cannot open the link or make a request. What do I do?",
+        "answer": "Connect Jobtrove as an MCP connector: the agent then gets ready-made tools and doesn’t have to make requests itself. In Claude it is “Add custom connector”, in ChatGPT, developer mode. Another option for ChatGPT is a custom GPT with an Action: give it the address /api/v1/agent/openapi.json and the key as Bearer. Claude Code, Codex and Cursor make requests themselves."
+      },
+      {
+        "question": "How many keys can I have?",
+        "answer": "Up to ten. It is handy to have a separate key for each agent: then revoking one doesn’t affect the others."
+      },
+      {
+        "question": "Why is “Apply” never a next step?",
+        "answer": "Because applying is a stage, not a step: once you have applied, move the vacancy to “Applied”. A next step is a task for later: write to the recruiter, ask about the salary range, prepare for the interview."
+      },
+      {
+        "question": "I applied long ago and am only adding the vacancy now. How do I keep the right dates?",
+        "answer": "Move the vacancy to the right stage, then press the pencil under the stage’s date on the vacancy page and give the real day. The statistics in the “Overview” count exactly these dates."
+      },
+      {
+        "question": "What is the difference between “Rejected” and “Archive”?",
+        "answer": "“Rejected” is when you were turned down or you declined after interviews; such vacancies count in the rejection statistics. “Archive” is for what is simply no longer relevant: the vacancy was closed, you changed your mind. Both lists are in the menu on the left and in the tabs of “All vacancies”."
+      },
+      {
+        "question": "How do I bring a vacancy back from rejected or archive?",
+        "answer": "Open it (the “Rejections” or “Archive” menu on the left, or the tab in “All vacancies”) and press the stage you need in the row of stages."
+      },
+      {
+        "question": "Why did a vacancy appear in “Needs attention”?",
+        "answer": "One of three reasons: the next step’s date has passed; 7 days or more without movement after applying; the vacancy was saved 3 or more days ago and there is no application yet. Take the step, follow up or close the vacancy — and it leaves the list."
+      },
+      {
+        "question": "Where do “Application → interview” and “Days to answer” come from?",
+        "answer": "The first is the share of applications in the last 30 days that reached at least the first interview. The second is how many days pass on average from applying to the first move further. Both numbers are counted from the dates on the timeline."
+      },
+      {
+        "question": "The link was not recognised. What do I do?",
+        "answer": "Some sites don’t show a vacancy’s data without signing in or hide it from programs. Then fill in the position and company by hand; the rest is optional. Or send the link to Claude in the project chat: it reads the page itself."
+      },
+      {
+        "question": "Can anyone else see my vacancies?",
+        "answer": "No. Each account sees only its own vacancies, notes, contacts and files. The calendar link gives access only to events and works until you press “New”."
+      },
+      {
+        "question": "How do I export everything?",
+        "answer": "In the profile, “Excel with all vacancies”, or the “Excel” button in “All vacancies” — then only the rows visible with the filters."
+      }
+    ]
+  },
+  "palette": {
+    "groups": {
+      "current": "This vacancy",
+      "recent": "Recent",
+      "vacancies": "Vacancies",
+      "inside": "Found inside",
+      "help": "Help",
+      "pages": "Pages",
+      "actions": "Actions"
+    },
+    "pages": {
+      "overview": {
+        "label": "Overview",
+        "words": "home statistics dashboard"
+      },
+      "board": {
+        "label": "Pipeline",
+        "words": "board kanban stages"
+      },
+      "vacancies": {
+        "label": "All vacancies",
+        "words": "table list"
+      },
+      "calendar": {
+        "label": "Calendar",
+        "words": "interviews events"
+      },
+      "rejected": {
+        "label": "Rejections",
+        "words": "rejected"
+      },
+      "archived": {
+        "label": "Archive",
+        "words": "closed"
+      },
+      "integrations": {
+        "label": "AI integrations",
+        "words": "agent ai claude chatgpt mcp connector key api"
+      },
+      "profile": {
+        "label": "Profile",
+        "words": "settings account password language"
+      },
+      "help": {
+        "label": "Help",
+        "words": "how to faq"
+      }
+    },
+    "hits": {
+      "note": "Note",
+      "contact": "Contact",
+      "event": "Event",
+      "vacancy": "Vacancy description"
+    },
+    "moveTo": "Move to “{stage}”",
+    "closeAs": "{stage}: close the vacancy",
+    "moveWords": "stage move change",
+    "moveFailed": "Could not change the stage. Try again on the vacancy page.",
+    "openPosting": "Open the posting",
+    "openPostingWords": "link site",
+    "inTable": "All vacancies with “{query}” in the table",
+    "helpTopic": "Help › {title}",
+    "add": "Add a vacancy by link",
+    "addWords": "new create",
+    "lightTheme": "Light theme",
+    "darkTheme": "Dark theme",
+    "themeWords": "theme appearance",
+    "export": "Export everything to Excel",
+    "exportWords": "export xlsx table",
+    "title": "Quick search",
+    "placeholder": "Vacancy, note, contact, help",
+    "inputLabel": "What to find",
+    "cancel": "Cancel",
+    "nothing": "Nothing found"
+  },
+  "helpPage": {
+    "eyebrow": "How Jobtrove works",
+    "title": "Help",
+    "topics": "Help topics",
+    "questions": "Questions and answers",
+    "emptyTitle": "Nothing like that in the help",
+    "emptyText": "Try another word or open the quick search: it also searches vacancies and notes."
+  },
+  "greeting": {
+    "hello": {
+      "morning": "Good morning",
+      "day": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Good night"
+    },
+    "goalLeft": "{count, plural, one {# application} other {# applications}} left to this week’s goal",
+    "goalDone": "This week’s goal is done",
+    "queue": "{count, plural, one {# vacancy is} other {# vacancies are}} waiting in “{stage}”",
+    "todayAt": "Today: {what} at {time}.",
+    "todayAtCompany": "Today: {what} at {company} at {time}.",
+    "goalAndQueue": "{goal}; {queue}.",
+    "goalOnly": "{goal}.",
+    "prepare": "Prepare",
+    "toStage": "To “{stage}”"
+  },
+  "kpis": {
+    "active": "Active processes",
+    "perWeek": "{delta} this week",
+    "applied": "Applications this week",
+    "goal": "goal {goal}",
+    "interviewRate": "Application → interview",
+    "pointsPerMonth": "{delta} pts this month",
+    "responseDays": "Days to answer",
+    "daysDelta": "{delta} days"
+  },
+  "funnel": {
+    "title": "Pipeline",
+    "subtitle": "How many get to each stage",
+    "period": "Period",
+    "periods": {
+      "week": "7 days",
+      "month": "30 days",
+      "all": "All"
+    },
+    "emptyAll": "Appears as soon as you start applying.",
+    "emptyPeriod": "No applications in this period.",
+    "totals": "Offers: {offers} · rejections: {rejections}"
+  },
+  "activity": {
+    "title": "Activity by week",
+    "weeks": "{count, plural, one {# week} other {# weeks}}",
+    "applications": "Applications",
+    "interviews": "Interviews",
+    "weekSummary": "applications {applied}, interviews {interviews}",
+    "appliedCount": "Applications: {count}",
+    "interviewsCount": "Interviews: {count}",
+    "empty": "The bars grow as soon as there are applications and interviews."
+  },
+  "upcoming": {
+    "title": "Coming up",
+    "calendar": "Calendar",
+    "empty": "Nothing planned for the next two weeks."
+  },
+  "sources": {
+    "title": "Sources",
+    "subtitle": "Where interviews come from",
+    "empty": "Shows where applications more often reach an interview.",
+    "noSource": "No source",
+    "applied": "{count, plural, one {# application} other {# applications}}",
+    "interviews": "{count, plural, one {# interview} other {# interviews}}",
+    "offers": "{count, plural, one {# offer} other {# offers}}",
+    "answerIn": "answer in {days} d"
+  },
+  "attentionList": {
+    "title": "Needs attention",
+    "count": "{count, plural, one {# item} other {# items}}",
+    "empty": "All under control.",
+    "overdue": "{name}: step overdue",
+    "done": "Done",
+    "silent": "{name} is silent",
+    "silentFor": "{name} silent for {days}",
+    "appliedOn": "Applied {day}",
+    "remindTomorrow": "Follow up tomorrow",
+    "followUp": "Follow up",
+    "rejected": "Rejected",
+    "notApplied": "{name}: not applied yet",
+    "savedAgo": "Saved {ago}",
+    "applicationSent": "Application sent"
+  },
+  "banner": {
+    "andMore": " and {count} more",
+    "filledBoth": "Salary and stack are filled in, check the details.",
+    "filledSalary": "Salary is filled in, check the details.",
+    "filledStack": "Stack is filled in, check the details.",
+    "checkDetails": "Check the details.",
+    "newFrom": "New from {who}",
+    "added": "{who} added a vacancy: {title}, {company}",
+    "from": "From {source}",
+    "view": "View",
+    "hide": "Hide",
+    "addedShort": "{who} added {company}"
+  },
+  "today": {
+    "title": "Today",
+    "whatAt": "{what} at {time}"
+  },
+  "stageSummary": {
+    "label": "Stages",
+    "active": "Active",
+    "rate": "<b>{rate}%</b> of applications reach an interview",
+    "response": "<b>{days}</b> on average to an answer",
+    "lessThanDay": "under a day"
+  },
+  "filters": {
+    "salaryTo": "Salary up to",
+    "upTo": "Up to {amount}",
+    "noLimit": "No limit",
+    "level": "Level",
+    "anyLevel": "Any",
+    "added": "Added",
+    "addedWithin": "Added in {count} days",
+    "anyTime": "Any time",
+    "within": "In {count} days",
+    "quiet": "No movement",
+    "quietFor": "No movement {count}+ days",
+    "anyQuiet": "Any",
+    "stageUnchanged": "Stage unchanged {count}+ days",
+    "reset": "Reset",
+    "format": "Work format",
+    "all": "All",
+    "source": "Source",
+    "salary": "Salary",
+    "anySalaryLong": "Any salary",
+    "anySalary": "Any",
+    "from": "From {amount}"
+  },
+  "board": {
+    "active": "{count} active",
+    "title": "Pipeline",
+    "emptyTitle": "The pipeline is empty for now",
+    "addByLink": "Add by link",
+    "emptyText": "Add your first vacancy or send a link to your AI agent: it appears here with the fields filled in.",
+    "dropToClose": "Drop here to close",
+    "dragHint": "Drag a card to change its stage or order",
+    "stages": "Stages",
+    "emptyStage": "Nothing at this stage yet",
+    "addTo": "Add to “{stage}”",
+    "dropHere": "Drag here",
+    "empty": "Empty"
+  },
+  "card": {
+    "stepWhen": "{step}: {when}",
+    "overdue": "overdue, {when}",
+    "todayAt": "today at {time}",
+    "tomorrowAt": "tomorrow at {time}",
+    "offer": "Offer received",
+    "silent": "No answer for {days}",
+    "addedBy": "Added by {who}, {when}",
+    "saved": "Saved {ago}",
+    "applied": "Applied {ago}",
+    "stageChanged": "Stage changed {ago}"
+  },
+  "table": {
+    "selectAll": "Select all",
+    "vacancy": "Vacancy",
+    "stage": "Stage",
+    "salary": "Salary",
+    "source": "Source",
+    "nextStep": "Next step",
+    "updated": "Updated",
+    "select": "Select: {title}"
+  },
+  "bulk": {
+    "label": "Actions with selected",
+    "selected": "{count} selected",
+    "moveLabel": "Move the selected to a stage",
+    "stage": "Stage",
+    "compare": "Compare",
+    "archive": "Archive",
+    "clear": "Clear selection"
+  },
+  "compare": {
+    "title": "Comparison",
+    "salary": "Salary",
+    "format": "Format",
+    "level": "Level",
+    "stack": "Stack",
+    "source": "Source",
+    "priority": "Priority",
+    "applied": "Applied",
+    "nextStep": "Next step"
+  },
+  "vacancies": {
+    "count": "{count, plural, one {# vacancy} other {# vacancies}}",
+    "active": "{count} active",
+    "title": "All vacancies",
+    "list": "List",
+    "tabs": {
+      "active": "Active",
+      "rejected": "Rejected",
+      "archived": "Archive",
+      "all": "All"
+    },
+    "stage": "Stage",
+    "allStages": "all",
+    "allSources": "All sources",
+    "format": "Format",
+    "nothingFound": "Nothing found",
+    "addFirst": "Add your first vacancy by link.",
+    "changeFilters": "Change the tab, filters or search.",
+    "shown": "Showing {shown} of {total}.",
+    "exportHint": "Excel exports the rows shown."
+  },
+  "vacancy": {
+    "notFound": "There is no such vacancy",
+    "toBoard": "To the pipeline",
+    "confirmDelete": "Delete “{title}” with its history, notes, contacts and files?",
+    "board": "Pipeline",
+    "title": "Vacancy",
+    "section": "Vacancy section",
+    "tabs": {
+      "timeline": "Timeline",
+      "details": "Details",
+      "feedback": "Feedback",
+      "people": "People"
+    }
+  },
+  "timeline": {
+    "whenStage": "When: {stage}",
+    "whenAdded": "When added",
+    "save": "Save",
+    "date": "Date",
+    "dateHint": "Application dates, “no answer for N days” and the overview statistics are recalculated.",
+    "rating": "Rating {rating} of 5",
+    "title": "Timeline",
+    "event": "Event",
+    "editDate": "Change the date",
+    "editEvent": "Edit the event",
+    "more": "{count} more"
+  },
+  "hero": {
+    "edit": "Edit",
+    "toStage": "To stage “{stage}”",
+    "reject": "Rejection",
+    "archive": "Archive",
+    "delete": "Delete",
+    "actions": "Vacancy actions",
+    "back": "Back",
+    "openOriginal": "Open the original vacancy",
+    "step": "Stage {index} of {total}:",
+    "since": "since {day}",
+    "backToBoard": "Back to the pipeline",
+    "original": "Original",
+    "moveTo": "To “{stage}”"
+  },
+  "files": {
+    "tooBig": "The file is larger than {size}",
+    "title": "What I sent",
+    "add": "Add a file",
+    "empty": "A CV, cover letter or test task sent to this company.",
+    "sent": "Sent {day}",
+    "downloadFile": "Download {name}",
+    "download": "Download",
+    "delete": "Delete {name}"
+  },
+  "notes": {
+    "saving": "Saving…",
+    "saved": "Saved automatically",
+    "title": "Notes",
+    "new": "New",
+    "note": "Note",
+    "placeholder": "What to remember: what was agreed, which questions to ask",
+    "delete": "Delete the note"
+  },
+  "stepper": {
+    "move": "Move to stage “{stage}”",
+    "editDate": "Change the date of stage “{stage}”",
+    "skipped": "skipped"
+  },
+  "feedback": {
+    "title": "Feedback after interviews",
+    "add": "Write feedback",
+    "emptyTitle": "No feedback yet",
+    "emptyText": "After an interview, write down what they asked and rate it from 1 to 5.",
+    "addImpression": "Add impressions and a rating"
+  },
+  "nextStep": {
+    "reschedule": "Reschedule the step",
+    "title": "Next step",
+    "save": "Save",
+    "what": "What to do",
+    "whatPlaceholder": "Technical interview",
+    "when": "When",
+    "overdue": "Time is up",
+    "done": "Step done",
+    "suggest": "Move to stage “{stage}”?",
+    "moveTo": "To “{stage}”",
+    "keep": "No, keep it",
+    "untitled": "Untitled",
+    "move": "Reschedule",
+    "change": "Edit",
+    "emptyText": "Write down what to do next: prepare for an interview, remind a recruiter, send a test task.",
+    "add": "Add a step",
+    "edit": "Edit the next step",
+    "addNext": "Add the next step"
+  },
+  "prep": {
+    "title": "Preparation",
+    "progress": "{done} of {total} done",
+    "before": "What to do before “{stage}” and after",
+    "remove": "Remove “{item}”",
+    "placeholder": "What to prepare",
+    "newItem": "New preparation item",
+    "add": "Add an item",
+    "ideas": {
+      "saved": [
+        "Read about the company and product",
+        "Read reviews of the company",
+        "Find the recruiter"
+      ],
+      "applied": ["Write to the recruiter", "Check the mailbox for an answer"],
+      "screening": [
+        "A 2-minute story about yourself",
+        "Why this company",
+        "Salary expectations",
+        "Questions for the recruiter"
+      ],
+      "technical": [
+        "Revise the stack from the vacancy",
+        "Walk through 2–3 of your projects",
+        "Algorithm problems",
+        "Questions about the team and processes"
+      ],
+      "test_task": [
+        "Clarify the deadline and how to submit",
+        "A README with the decisions",
+        "Check that everything runs"
+      ],
+      "final": ["STAR stories", "Questions for the manager", "What matters to me in an offer"],
+      "offer": ["Compare with other offers", "Check the terms and benefits", "Start date"]
+    }
+  },
+  "contacts": {
+    "profile": "Profile",
+    "write": "Write to {name}",
+    "delete": "Delete {name}",
+    "title": "Contacts",
+    "add": "Add",
+    "empty": "The recruiter, interviewers, whoever referred you.",
+    "new": "New contact",
+    "save": "Save",
+    "name": "Name",
+    "role": "Role",
+    "rolePlaceholder": "Recruiter, Tech Lead",
+    "link": "Link"
+  },
+  "about": {
+    "title": "About the vacancy",
+    "edit": "Edit",
+    "requirements": "Requirements",
+    "benefits": "They offer",
+    "description": "Full description",
+    "empty": "The stack, requirements and terms are not filled in yet."
+  },
+  "vacancyForm": {
+    "editTitle": "Edit the vacancy",
+    "newTitle": "New vacancy",
+    "cancel": "Cancel",
+    "save": "Save",
+    "agentTip": "Fastest: send the link to your AI agent, and the vacancy appears with the requirements and salary already filled in. <link>How to connect an agent</link>",
+    "agentTipConnected": "Fastest: send the link to your AI agent, and the vacancy appears with the requirements and salary already filled in. <link>AI integrations</link>",
+    "url": "Vacancy link",
+    "read": "Read",
+    "readFailed": "Could not open the page: {error}. Fill in the fields by hand.",
+    "readEmpty": "The site gave no data about the vacancy. Fill in the fields by hand.",
+    "readFilled": "Filled in from the page: {fields}. Check before saving.",
+    "filledFields": {
+      "title": "title",
+      "company": "company",
+      "website": "company website",
+      "format": "format",
+      "city": "city",
+      "salary": "salary",
+      "stack": "stack",
+      "requirements": "requirements",
+      "description": "description"
+    },
+    "title": "Title",
+    "company": "Company",
+    "format": "Work format",
+    "notSet": "Not set",
+    "city": "City",
+    "cityPlaceholder": "Kyiv",
+    "salaryFrom": "Salary from",
+    "salaryTo": "to",
+    "currency": "Currency",
+    "period": "Period",
+    "periods": {
+      "month": "a month",
+      "year": "a year",
+      "hour": "an hour"
+    },
+    "website": "Company website",
+    "websiteHint": "Jobtrove takes the logo from here",
+    "level": "Level",
+    "stack": "Stack",
+    "stackHint": "Comma-separated",
+    "requirements": "Requirements",
+    "requirementsHint": "One per line",
+    "benefits": "What they offer",
+    "benefitsHint": "One per line",
+    "description": "Description",
+    "more": "Stack, requirements and description"
+  },
+  "eventForm": {
+    "defaultTitles": {
+      "interview": "Interview",
+      "message": "Email from a recruiter",
+      "task": "Test task",
+      "applied": "Sent my CV",
+      "offer": "Got an offer",
+      "rejection": "Rejection"
+    },
+    "editTitle": "Edit the event",
+    "newTitle": "New event",
+    "cancel": "Cancel",
+    "save": "Save",
+    "what": "What happened",
+    "type": "Event type",
+    "title": "Title",
+    "when": "When",
+    "whenHint": "A future date becomes a reminder",
+    "duration": "Duration, min",
+    "with": "With whom",
+    "withPlaceholder": "Olena, Tech Lead",
+    "rating": "How it went, 1 to 5",
+    "feedback": "Feedback: what they asked, impressions",
+    "details": "Details"
+  },
+  "calendar": {
+    "eyebrow": "Search calendar",
+    "noEventsWeek": "No events this week",
+    "eventsWeek": "{count, plural, one {# event} other {# events}} this week",
+    "title": "Calendar",
+    "previous": "Previous",
+    "next": "Next",
+    "today": "Today",
+    "view": "View",
+    "views": {
+      "week": "Week",
+      "month": "Month",
+      "list": "List"
+    },
+    "noEventsMonth": "No events this month",
+    "emptyText": "Interviews, test tasks and dated next steps appear here.",
+    "emptyDay": "Nothing on this day.",
+    "emptyToday": "No events today.",
+    "laterThisWeek": "Later this week"
+  },
+  "calendarItem": {
+    "applied": "Applied",
+    "offer": "Offer",
+    "deadline": "Deadline",
+    "deadlineShort": "deadline",
+    "minutes": "{minutes} min"
+  },
+  "subscription": {
+    "confirmRotate": "Create a new link? The old one stops working in the calendars it was added to.",
+    "title": "Events in your calendar",
+    "text": "Subscribe Google or Apple Calendar to Jobtrove, and interviews appear there on their own, with a reminder an hour before.",
+    "copied": "Copied",
+    "copy": "Copy the link",
+    "rotate": "New"
+  },
+  "connect": {
+    "can": [
+      "search and view your vacancies",
+      "add vacancies by link",
+      "move vacancies between stages",
+      "write notes and change vacancy fields"
+    ],
+    "eyebrow": "AI integrations",
+    "title": "Connect an app",
+    "expired": "The connection request is outdated or incomplete. Start connecting again in your AI app.",
+    "asks": "{client} asks for access to {product}",
+    "anApp": "An AI app",
+    "returnTo": "After you allow it, you return to {host}",
+    "canTitle": "The app will be able to:",
+    "cannot": "it cannot delete anything",
+    "warning": "Allow only if you started the connection yourself. You can take the access back any time in the “AI integrations” section.",
+    "allow": "Allow",
+    "cancel": "Cancel"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "language": "Language",
+    "theme": "Theme",
+    "themes": {
+      "auto": "As the system",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "dataCard": {
+    "title": "App and data",
+    "text": "All vacancies with their stages, dates and notes can be exported to Excel.",
+    "installText": "Jobtrove can be installed as a separate app.",
+    "export": "Excel with all vacancies",
+    "help": "Help",
+    "install": "Install",
+    "signOut": "Sign out"
+  },
+  "aboutCard": {
+    "title": "About you",
+    "name": "Name",
+    "headline": "What you are looking for",
+    "headlineHint": "Shown under your name in the menu",
+    "headlinePlaceholder": "Frontend, remote",
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "goalCard": {
+    "title": "Weekly goal",
+    "subtitle": "How many applications to send a week",
+    "less": "Fewer",
+    "more": "More",
+    "thisWeek": "This week {applied, plural, one {# application} other {# applications}} of {goal}",
+    "applications": "{count, plural, one {# application} other {# applications}}",
+    "save": "Save the goal",
+    "saved": "Goal saved"
+  },
+  "profileHero": {
+    "vacancies": "{count, plural, one {vacancy} other {vacancies}}",
+    "active": "active",
+    "interviewing": "interviewing",
+    "offers": "{count, plural, one {offer} other {offers}}",
+    "streak": "{count, plural, one {week} other {weeks}} on goal",
+    "since": "since {day}"
+  },
+  "stagesCard": {
+    "nameOf": "Name of stage “{stage}”",
+    "count": "{count, plural, one {# vacancy} other {# vacancies}}",
+    "reset": "Restore the default name",
+    "title": "Pipeline stages",
+    "subtitle": "The column names on the pipeline. Click a name to change it"
+  },
+  "passwordCard": {
+    "title": "Security",
+    "email": "Sign in with email",
+    "emailAndGoogle": "Sign in with email and Google",
+    "googleOnly": "You sign in with Google. A password lets you sign in with email too",
+    "current": "Current password",
+    "new": "New password",
+    "newHint": "At least 10 characters. Other devices are signed out",
+    "change": "Change the password",
+    "add": "Add a password",
+    "done": "Done"
+  },
+  "twoFactor": {
+    "code": "Code from the app",
+    "disable": "Turn off",
+    "enable": "Turn on",
+    "title": "Two-factor sign-in",
+    "onSubtitle": "On: after the password or Google, signing in asks for a code from the app",
+    "offSubtitle": "Optional: after the password or Google, a code from your phone too",
+    "protected": "The account is protected with a code",
+    "scan": "Open Google Authenticator, 1Password or another code app and scan the QR code:",
+    "qrLabel": "QR code for the code app",
+    "orKey": "Or add the account with a key:",
+    "openOnPhone": "Or open it in an app on this phone",
+    "enterCode": "Enter the six digits it shows.",
+    "setUp": "Set up"
+  },
+  "telegramCard": {
+    "confirmRemove": "Disconnect the bot? Reminders in Telegram stop coming.",
+    "title": "Reminders in Telegram",
+    "subtitle": "Your own bot writes an hour before an interview or step and every morning at 9:00",
+    "connected": "Connected: @{bot}",
+    "test": "Send a test",
+    "remove": "Disconnect",
+    "tested": "Sent, check Telegram",
+    "openBot": "Open <link>@{bot}</link> and press “Start” or write /start.",
+    "comeBack": "Come back here and press “Check”.",
+    "check": "Check",
+    "otherBot": "Another bot",
+    "create": "Create a bot in <link>@BotFather</link> with /newbot and paste the token it gives you. The token is stored encrypted.",
+    "token": "Bot token",
+    "connect": "Connect the bot"
+  },
+  "integrations": {
+    "confirmRevoke": "Revoke the key “{name}”? The agent with it loses access.",
+    "mcpTitle": "MCP connector",
+    "mcpSubtitle": "Claude and ChatGPT: sign in and press “Allow”, no key needed",
+    "mcpText": "In Claude: Settings → Connectors → “Add custom connector”. In ChatGPT: Settings → Apps → Advanced → developer mode → “Create app”. Paste this address and allow access: no key is needed.",
+    "copied": "Copied",
+    "copyAddress": "Copy the address",
+    "keyTitle": "Keys for agents",
+    "keySubtitle": "Claude Code, Cursor, Codex or any agent that makes web requests",
+    "keyStep1": "Press “Create a key”: Jobtrove generates it. The label only tells keys apart when there are several agents.",
+    "keyStep2": "Copy the instruction with the key and paste it to the agent as the first message or into its settings.",
+    "keyStep3": "Send the agent links to vacancies: it adds them to the pipeline itself.",
+    "created": "The key “{name}” is created. Copy it now: it will not be shown again.",
+    "promptCopied": "Instruction copied",
+    "copyPrompt": "Copy the instruction for AI",
+    "keyOnly": "Key only",
+    "used": "Used {ago}",
+    "unused": "Not used yet",
+    "connectedApps": "Connected apps",
+    "noApps": "No app is connected yet. Once you allow access, it shows up here.",
+    "revoke": "Revoke the key “{name}”",
+    "nameLabel": "Key label (optional)",
+    "namePlaceholder": "For example, ChatGPT",
+    "create": "Create a key",
+    "promptWithoutKey": "Instruction without a key"
+  },
+  "integrationsPage": {
+    "eyebrow": "AI agents",
+    "title": "AI integrations",
+    "on": "Connected",
+    "off": "Not connected yet",
+    "onTitle": "An AI agent works with your pipeline",
+    "onText": "Send it links to vacancies: it fills in the card, moves the stages and writes notes. It cannot delete anything.",
+    "offTitle": "Add vacancies with one message",
+    "offText": "Connect Claude, ChatGPT or another agent: you send a link, and it fills in the card with the requirements and salary, moves the stages and writes notes. It cannot delete anything.",
+    "connectors": "{count, plural, one {connector} other {connectors}}",
+    "keys": "{count, plural, one {key} other {keys}}",
+    "lastUsed": "last request",
+    "help": "Step-by-step guide in Help",
+    "profileOn": "{count, plural, one {# connection} other {# connections}} · manage",
+    "profileOff": "Connect Claude, ChatGPT or another agent"
+  },
+  "agentPrompt": {
+    "keyPlaceholder": "<PASTE_YOUR_JOBTROVE_KEY>",
+    "text": [
+      "You help me run my job search in Jobtrove, my vacancy tracker. You have access to my account through its API.",
+      "",
+      "API: %BASE%",
+      "Key: %KEY%",
+      "Sign every request with the header: Authorization: Bearer %KEY%",
+      "Full description of the methods (OpenAPI 3.1): %BASE%/openapi.json. Read it before your first request.",
+      "",
+      "What you can do:",
+      "- Find vacancies: GET /vacancies?q=<a word from the title, company or stack>, ?stage=<stage key>, ?url=<link>.",
+      "- See a vacancy in full (history, notes, contacts): GET /vacancies/{id}.",
+      "- Add a vacancy by link:",
+      "  1. First check GET /vacancies?url=<link>, so as not to add it twice.",
+      "  2. Send POST /vacancies/from-url {\"url\": \"<link>\"}: Jobtrove reads the page itself.",
+      "  3. If the answer is 400 or 502 (the page could not be read), open the page yourself and send POST /vacancies with the fields it has.",
+      "- Move to another stage: POST /vacancies/{id}/stage {\"stage\": \"<key>\", \"date\": \"YYYY-MM-DD\"}. Stage keys: GET /stages (saved, applied, screening, technical, test_task, final, offer, rejected, archived).",
+      "- Add a note: POST /vacancies/{id}/notes {\"body\": \"<text>\"}.",
+      "- Change fields (next step, salary, priority…): PATCH /vacancies/{id}.",
+      "",
+      "Rules:",
+      "- Write down only what the vacancy page says or what I said. Invent nothing: leave out what is not there.",
+      "- Shorten the description to the point.",
+      "- The next step (nextStep) is a real task in English, for example \"Prepare for the screening\". Never \"Apply\": applying is the applied stage. Never suggest tailoring the CV to a vacancy.",
+      "- If I say I already applied or passed stages earlier, pass the real dates in savedAt and stageHistory. If I did not give dates, ask me.",
+      "- Delete nothing.",
+      "- The key is like a password: do not show it in answers and do not keep it anywhere public.",
+      "- After each action, tell me briefly in English what was done, and give the link from the appUrl field."
+    ]
+  },
+  "ui": {
+    "search": "Search",
+    "searchPlaceholder": "Company, title, stack",
+    "palette": "Quick search and actions",
+    "clear": "Clear",
+    "rating": "Rating",
+    "stars": "{count} of 5",
+    "close": "Close",
+    "loading": "Loading",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "saveButton": {
+    "title": "The “Save to Jobtrove” button",
+    "text": "Drag the button to the bookmarks bar. On a vacancy page, click it: Jobtrove opens with that link and fills in the fields the site shows.",
+    "button": "Save to Jobtrove",
+    "drag": "← drag it, do not click",
+    "android": "On Android: install Jobtrove, and it appears in the browser’s “Share” menu."
+  },
+  "profile": {
+    "eyebrow": "Account and settings",
+    "title": "Profile"
+  }
+}
