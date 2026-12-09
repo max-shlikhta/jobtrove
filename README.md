@@ -49,6 +49,9 @@ Ukrainian and English, and lets AI assistants work with your data through MCP.
 
 ## Run your own copy
 
+New to the command line? Follow the [step-by-step guide](docs/getting-started.md)
+([українською](docs/getting-started.uk.md)).
+
 You need Docker. Get the code with `git clone` (or fork the repository first if you want to
 change it), then:
 
