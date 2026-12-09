@@ -47,7 +47,47 @@ Ukrainian and English, and lets AI assistants work with your data through MCP.
 | Delivery | Docker Compose; optional public address through Tailscale Funnel     |
 | Tooling  | npm workspaces, TypeScript 6 (ESM), ESLint, Prettier, GitHub Actions |
 
-## Quick start
+## Run your own copy
+
+You need Docker. Get the code with `git clone` (or fork the repository first if you want to
+change it), then:
+
+```sh
+cd jobtrove
+cp .env.example .env                         # the database container
+cp .env.production.example .env.production   # the app: set AUTH_SECRET (the command is in the file)
+docker compose up -d                         # pulls the released image and starts it
+```
+
+Open http://localhost:38590 and create an account. Your data stays in a Docker volume on your
+computer; migrations run on every start. A nightly `pg_dump` goes to `../jobtrove-backups` (set
+`BACKUP_DIR` in `.env` to change it), two weeks are kept.
+
+- **Update:** `docker compose pull && docker compose up -d`.
+- **Stop:** `docker compose stop`.
+- **Run your own changes:** `npm run prod:up` builds the image from this folder instead.
+- **Only you should sign up:** set `SIGNUP=closed` in `.env.production` after creating your
+  account; `npm run user:create` adds more.
+- If you change `POSTGRES_PASSWORD` in `.env`, change it in `DATABASE_URL` in `.env.production`
+  too.
+
+### Public address with Tailscale Funnel (optional)
+
+To open your copy from a phone anywhere, without a server or a domain:
+
+```sh
+cp .env.tailscale.example .env.tailscale     # TS_AUTHKEY: an auth key, Ephemeral off
+# in .env: COMPOSE_PROFILES=prod,tailscale
+# in .env.production: APP_URL=https://jobtrove.<tailnet>.ts.net
+docker compose up -d                         # the app and a Tailscale node named jobtrove
+npm run prod:down                            # stop both: the address leaves the internet
+```
+
+The `tailscale` container serves the app at `https://jobtrove.<tailnet>.ts.net` only while it
+runs. It keeps its identity in the `tailscale_state` volume, so the key is used once; turn off
+key expiry for the machine in the Tailscale admin console.
+
+## Development
 
 You need Node.js 24 (22.13+) and Docker.
 
@@ -59,33 +99,8 @@ npm run db:up                           # PostgreSQL in Docker, with jobtrove_de
 npm run dev                             # migrations, API and web app
 ```
 
-Open http://localhost:38580 and create an account.
-
-## Running it for real (Docker)
-
-The production copy runs from a built image with its own database and secret, next to the
-development one.
-
-```sh
-cp .env.example .env
-cp .env.production.example .env.production   # set APP_URL and a new AUTH_SECRET
-npm run prod:up                              # build and start the app (migrations run on start)
-```
-
-The app listens on `127.0.0.1:38590`. A nightly `pg_dump` goes to `../jobtrove-backups`, two
-weeks are kept. After a code change, `npm run prod:up` rebuilds and restarts it.
-
-### Public address with Tailscale Funnel (optional)
-
-```sh
-cp .env.tailscale.example .env.tailscale     # TS_AUTHKEY: an auth key, Ephemeral off
-npm run prod:up                              # the app and a Tailscale node named jobtrove
-npm run prod:down                            # stop both: the address leaves the internet
-```
-
-The `tailscale` container serves the app at `https://jobtrove.<tailnet>.ts.net` only while it
-runs. It keeps its identity in the `tailscale_state` volume, so the key is used once; turn off
-key expiry for the machine in the Tailscale admin console.
+Open http://localhost:38580 and create an account. The development copy has its own database
+(`jobtrove_dev`) and runs next to the Docker one.
 
 ### Google sign-in (optional)
 

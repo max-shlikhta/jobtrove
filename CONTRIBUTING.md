@@ -10,7 +10,7 @@ Thanks for your interest in Jobtrove. Bug reports, ideas and pull requests are w
 
 ## Setting up
 
-Follow the quick start in the [README](README.md). `npm run check` must pass before a pull
+Follow the development setup in the [README](README.md#development). `npm run check` must pass before a pull
 request: it runs Prettier, the TypeScript compiler, ESLint and the API's integration tests
 against the `jobtrove_test` database that `npm run db:up` creates.
 
