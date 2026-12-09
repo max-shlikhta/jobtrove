@@ -10,13 +10,15 @@ Thanks for your interest in Jobtrove. Bug reports, ideas and pull requests are w
 
 ## Setting up
 
-Follow the quick start in the [README](README.md). `npm run check` must pass before a pull
+Follow the development setup in the [README](README.md#development). `npm run check` must pass before a pull
 request: it runs Prettier, the TypeScript compiler, ESLint and the API's integration tests
 against the `jobtrove_test` database that `npm run db:up` creates.
 
 ## Branches and commits
 
-- Branch from `main`: `feat/<short-name>` or `fix/<short-name>`.
+- `main` holds released code; `develop` is where work is integrated.
+- Branch from `develop` (`feat/<short-name>` or `fix/<short-name>`) and open the pull request
+  into `develop`. `develop` is merged into `main` for a release.
 - Keep commits focused, with a one-line message in the imperative mood
   (`Add calendar feed for next steps`).
 - One topic per pull request; describe what changes for the user and how you checked it.
