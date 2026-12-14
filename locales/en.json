@@ -992,16 +992,24 @@
     "sent": "Sent {day}",
     "downloadFile": "Download {name}",
     "download": "Download",
-    "delete": "Delete {name}"
+    "edit": "Edit {name}",
+    "editTitle": "File",
+    "name": "Name",
+    "sentOn": "Sent on",
+    "save": "Save",
+    "remove": "Delete the file",
+    "confirmDelete": "Delete the file “{name}”?"
   },
   "notes": {
     "saving": "Saving…",
-    "saved": "Saved automatically",
     "title": "Notes",
-    "new": "New",
     "note": "Note",
     "placeholder": "What to remember: what was agreed, which questions to ask",
-    "delete": "Delete the note"
+    "delete": "Delete the note",
+    "add": "Add",
+    "edit": "Edit the note",
+    "enterHint": "Enter to add, Shift+Enter for a new line",
+    "confirmDelete": "Delete this note?"
   },
   "stepper": {
     "move": "Move to stage “{stage}”",
@@ -1069,12 +1077,12 @@
       ],
       "final": ["STAR stories", "Questions for the manager", "What matters to me in an offer"],
       "offer": ["Compare with other offers", "Check the terms and benefits", "Start date"]
-    }
+    },
+    "editItem": "Edit “{item}”"
   },
   "contacts": {
     "profile": "Profile",
     "write": "Write to {name}",
-    "delete": "Delete {name}",
     "title": "Contacts",
     "add": "Add",
     "empty": "The recruiter, interviewers, whoever referred you.",
@@ -1083,7 +1091,13 @@
     "name": "Name",
     "role": "Role",
     "rolePlaceholder": "Recruiter, Tech Lead",
-    "link": "Link"
+    "link": "Link",
+    "edit": "Edit {name}",
+    "editTitle": "Contact",
+    "remove": "Delete",
+    "confirmDelete": "Delete the contact “{name}”?",
+    "phone": "Phone",
+    "call": "Call {name}"
   },
   "about": {
     "title": "About the vacancy",
@@ -1141,7 +1155,11 @@
     "benefits": "What they offer",
     "benefitsHint": "One per line",
     "description": "Description",
-    "more": "Stack, requirements and description"
+    "more": "Stack, requirements and description",
+    "source": "Source",
+    "sourceHint": "Left empty, it is named after the link",
+    "employment": "Employment",
+    "employmentPlaceholder": "Full-time, part-time, contract"
   },
   "eventForm": {
     "defaultTitles": {
@@ -1166,7 +1184,9 @@
     "withPlaceholder": "Olena, Tech Lead",
     "rating": "How it went, 1 to 5",
     "feedback": "Feedback: what they asked, impressions",
-    "details": "Details"
+    "details": "Details",
+    "delete": "Delete",
+    "confirmDelete": "Delete the event “{title}”?"
   },
   "calendar": {
     "eyebrow": "Search calendar",

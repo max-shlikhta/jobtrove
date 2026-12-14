@@ -19,6 +19,8 @@ const MORE_FIELDS: FilledField[] = ['website', 'stack', 'requirements', 'descrip
 
 const fromVacancy = (vacancy?: Vacancy): Draft => ({
   url: vacancy?.url ?? '',
+  source: vacancy?.source ?? '',
+  employment: vacancy?.employment ?? '',
   title: vacancy?.title ?? '',
   companyName: vacancy?.company?.name ?? '',
   companyWebsite: vacancy?.company?.website ?? '',
@@ -52,6 +54,9 @@ const toBody = (draft: Draft) => ({
   workFormat: draft.workFormat === '' ? null : draft.workFormat,
   location: orNull(draft.location),
   seniority: orNull(draft.seniority),
+  employment: orNull(draft.employment),
+  // Left empty, the job board is named after the link.
+  ...(draft.source.trim() && { source: draft.source.trim() }),
   salaryMin: numberOrNull(draft.salaryMin),
   salaryMax: numberOrNull(draft.salaryMax),
   salaryCurrency: draft.salaryMin || draft.salaryMax ? draft.salaryCurrency : null,
@@ -393,6 +398,30 @@ export const VacancyForm = ({
                 />
               )}
             </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label={t('source')} hint={t('sourceHint')}>
+                {(id) => (
+                  <Input
+                    id={id}
+                    value={draft.source}
+                    onChange={set('source')}
+                    maxLength={40}
+                    placeholder="Djinni"
+                  />
+                )}
+              </Field>
+              <Field label={t('employment')}>
+                {(id) => (
+                  <Input
+                    id={id}
+                    value={draft.employment}
+                    onChange={set('employment')}
+                    maxLength={40}
+                    placeholder={t('employmentPlaceholder')}
+                  />
+                )}
+              </Field>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label={t('level')}>
                 {(id) => (
