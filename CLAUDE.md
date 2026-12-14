@@ -32,7 +32,10 @@ AI agents work with a person's data through `/api/v1/agent` (`apps/api/src/modul
 signed with a personal key from Profile > «Інтеграції з AI» (`modules/api-token`, only the
 SHA-256 kept). It never accepts the session cookie, cannot delete anything, and is described by
 the public `/api/v1/agent/openapi.json` (request bodies generated from the Zod schemas). The
-instruction agents get is `agentPrompt.text` in `locales/<lang>.json` (built by `apps/web/src/lib/agent-prompt.ts`). A future MCP server wraps this API.
+instruction agents get is `agentPrompt.text` in `locales/<lang>.json` (built by `apps/web/src/lib/agent-prompt.ts`). The MCP server
+(`modules/mcp`) shares `agentService` and covers everything the app does; its delete tools work in two
+steps (`agent/agent.confirm.ts`): the first call deletes nothing and returns a signed confirmation, sent
+back only after the person's explicit yes. Every new action in the app gets an MCP tool too.
 
 ## Two copies of the app
 

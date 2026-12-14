@@ -1,50 +1,34 @@
 import { type Request, type Response, Router } from 'express';
-import { z } from 'zod';
-import { AppError } from '../../shared/app-error.js';
 import { parseBody, parseId } from '../../shared/http/request.js';
-import { multilineText } from '../../shared/schemas.js';
 import { getUser } from '../auth/auth.middleware.js';
 import { toNoteDto } from '../vacancy/vacancy.dto.js';
-import { vacancyService } from '../vacancy/vacancy.service.js';
-import { VacancyNote } from './note.model.js';
+import { noteSchema, noteService } from './note.service.js';
 
-const noteSchema = z.strictObject({ body: multilineText(20_000) });
-
-const findNote = async (req: Request, res: Response) => {
-  const note = await VacancyNote.findOne({
-    where: {
-      userId: getUser(res).id,
-      vacancyId: parseId(req.params.vacancyId, 'Vacancy'),
-      id: parseId(req.params.noteId, 'Note'),
-    },
-  });
-
-  if (!note) {
-    throw new AppError('NOT_FOUND', 'Note not found');
-  }
-
-  return note;
-};
+const ids = (req: Request) => ({
+  vacancyId: parseId(req.params.vacancyId, 'Vacancy'),
+  noteId: parseId(req.params.noteId ?? '', 'Note'),
+});
 
 export const noteRouter = Router({ mergeParams: true });
 
 noteRouter.post('/', async (req: Request, res: Response) => {
-  const userId = getUser(res).id;
-  const vacancy = await vacancyService.findOwned(userId, parseId(req.params.vacancyId, 'Vacancy'));
-  const note = await VacancyNote.create({
-    userId,
-    vacancyId: vacancy.id,
-    ...parseBody(req, noteSchema),
-  });
+  const { body } = parseBody(req, noteSchema);
+  const note = await noteService.create(
+    getUser(res).id,
+    parseId(req.params.vacancyId, 'Vacancy'),
+    body,
+  );
   res.status(201).json({ data: toNoteDto(note) });
 });
 
 noteRouter.patch('/:noteId', async (req: Request, res: Response) => {
-  const note = await findNote(req, res);
-  res.json({ data: toNoteDto(await note.update(parseBody(req, noteSchema))) });
+  const { vacancyId, noteId } = ids(req);
+  const { body } = parseBody(req, noteSchema);
+  res.json({ data: toNoteDto(await noteService.update(getUser(res).id, vacancyId, noteId, body)) });
 });
 
 noteRouter.delete('/:noteId', async (req: Request, res: Response) => {
-  await (await findNote(req, res)).destroy();
+  const { vacancyId, noteId } = ids(req);
+  await noteService.remove(getUser(res).id, vacancyId, noteId);
   res.status(204).end();
 });

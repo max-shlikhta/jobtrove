@@ -44,7 +44,17 @@ describe('MCP server and OAuth', () => {
     const tools = await rpc(key, 'tools/list');
     const names = (tools.body.result.tools as { name: string }[]).map((tool) => tool.name);
     assert.ok(names.includes('add_vacancy_from_url'));
-    assert.ok(!names.some((name) => name.startsWith('delete')));
+    // Deleting tools are marked destructive, so a client asks before running them.
+    const listed = tools.body.result.tools as {
+      name: string;
+      annotations?: { destructiveHint?: boolean };
+    }[];
+    assert.ok(
+      listed
+        .filter((tool) => tool.name.startsWith('delete_'))
+        .every((tool) => tool.annotations?.destructiveHint === true),
+    );
+    assert.ok(names.includes('delete_vacancy'));
 
     const added = await callTool(key, 'add_vacancy', {
       vacancy: { title: 'Frontend Engineer', companyName: 'Polar Pay' },
@@ -64,6 +74,146 @@ describe('MCP server and OAuth', () => {
     assert.equal(theirs.isError, true);
     assert.equal(theirs.data.code, 'NOT_FOUND');
     assert.equal((await callTool(other, 'search_vacancies', {})).data.total, 0);
+  });
+
+  it('changes everything the app can change', async () => {
+    const key = await personalKey();
+    const added = await callTool(key, 'add_vacancy', {
+      vacancy: { title: 'Frontend Engineer', companyName: 'Polar Pay' },
+    });
+    const id = added.data.id as string;
+
+    // The application is dated before the vacancy was added: the funnel still counts it.
+    await callTool(key, 'move_vacancy', { id, stage: 'applied', date: '2026-11-20' });
+    const overview = await callTool(key, 'get_overview', {});
+    assert.equal(overview.isError, false);
+    assert.equal(overview.data.funnels.all[0].stage, 'applied');
+    assert.equal(overview.data.funnels.all[0].count, 1);
+
+    const contact = await callTool(key, 'add_contact', {
+      vacancyId: id,
+      contact: { name: 'Olena', role: 'Recruiter' },
+    });
+    const changed = await callTool(key, 'update_contact', {
+      vacancyId: id,
+      contactId: contact.data.id,
+      changes: { phone: '+380 50 123 45 67', role: null },
+    });
+    assert.equal(changed.data.phone, '+380 50 123 45 67');
+    assert.equal(changed.data.role, null);
+
+    const note = await callTool(key, 'add_note', { id, body: 'First' });
+    const edited = await callTool(key, 'update_note', {
+      vacancyId: id,
+      noteId: note.data.id,
+      body: 'Second',
+    });
+    assert.equal(edited.data.body, 'Second');
+
+    const event = await callTool(key, 'add_event', {
+      vacancyId: id,
+      event: { type: 'interview', title: 'Screening call', occurredAt: '2026-11-25T10:00:00Z' },
+    });
+    const rated = await callTool(key, 'update_event', {
+      vacancyId: id,
+      eventId: event.data.id,
+      changes: { rating: 4, feedback: 'Went well' },
+    });
+    assert.equal(rated.data.rating, 4);
+
+    const file = await callTool(key, 'add_file', {
+      vacancyId: id,
+      name: 'cv.pdf',
+      contentType: 'application/pdf',
+      contentBase64: Buffer.from('%PDF-1.4 cv').toString('base64'),
+    });
+    assert.equal(file.data.size, 11);
+    const renamed = await callTool(key, 'update_file', {
+      vacancyId: id,
+      fileId: file.data.id,
+      changes: { name: 'CV 2026.pdf' },
+    });
+    assert.equal(renamed.data.name, 'CV 2026.pdf');
+
+    const stage = await callTool(key, 'rename_stage', { stage: 'applied', name: 'Sent' });
+    assert.equal(stage.data.name, 'Sent');
+    const goal = await callTool(key, 'update_profile', { weeklyGoal: 12 });
+    assert.equal(goal.data.weeklyGoal, 12);
+    const found = await callTool(key, 'search_everything', { q: 'Olena' });
+    assert.equal(found.data.length, 1);
+
+    const vacancy = await callTool(key, 'get_vacancy', { id });
+    assert.equal(vacancy.data.contacts.length, 1);
+    assert.equal(vacancy.data.notes[0].body, 'Second');
+
+    // Another person's key changes none of it.
+    const other = await personalKey(await sessionCookie(await createUser('other3@example.com')));
+    const theirs = await callTool(other, 'update_note', {
+      vacancyId: id,
+      noteId: note.data.id,
+      body: 'Hijacked',
+    });
+    assert.equal(theirs.isError, true);
+    assert.equal(theirs.data.code, 'NOT_FOUND');
+  });
+
+  it('deletes only on the second call, with the confirmation the first one gave', async () => {
+    const key = await personalKey();
+    const added = await callTool(key, 'add_vacancy', {
+      vacancy: { title: 'Backend Engineer', companyName: 'Polar Pay' },
+      note: 'Keep me',
+    });
+    const id = added.data.id as string;
+    const noteId = added.data.notes[0].id as string;
+
+    const asked = await callTool(key, 'delete_note', { vacancyId: id, noteId });
+    assert.equal(asked.isError, false);
+    assert.equal(asked.data.deleted, false);
+    assert.equal(asked.data.willDelete.body, 'Keep me');
+    assert.equal(typeof asked.data.confirmation, 'string');
+    assert.equal((await callTool(key, 'get_vacancy', { id })).data.notes.length, 1);
+
+    const guessed = await callTool(key, 'delete_note', {
+      vacancyId: id,
+      noteId,
+      confirmation: `${String(Date.now() + 60_000)}.made-up`,
+    });
+    assert.equal(guessed.isError, true);
+
+    // A confirmation is for one record only.
+    const vacancyCode = await callTool(key, 'delete_vacancy', { id });
+    assert.equal(vacancyCode.data.willDelete.alsoDeletes.notes, 1);
+    const wrongRecord = await callTool(key, 'delete_note', {
+      vacancyId: id,
+      noteId,
+      confirmation: vacancyCode.data.confirmation,
+    });
+    assert.equal(wrongRecord.isError, true);
+
+    // Nor does it work for another person.
+    const other = await personalKey(await sessionCookie(await createUser('other4@example.com')));
+    const stranger = await callTool(other, 'delete_note', {
+      vacancyId: id,
+      noteId,
+      confirmation: asked.data.confirmation,
+    });
+    assert.equal(stranger.isError, true);
+    assert.equal((await callTool(key, 'get_vacancy', { id })).data.notes.length, 1);
+
+    const deleted = await callTool(key, 'delete_note', {
+      vacancyId: id,
+      noteId,
+      confirmation: asked.data.confirmation,
+    });
+    assert.equal(deleted.data.deleted, true);
+    assert.equal((await callTool(key, 'get_vacancy', { id })).data.notes.length, 0);
+
+    const gone = await callTool(key, 'delete_vacancy', {
+      id,
+      confirmation: vacancyCode.data.confirmation,
+    });
+    assert.equal(gone.data.deleted, true);
+    assert.equal((await callTool(key, 'get_vacancy', { id })).data.code, 'NOT_FOUND');
   });
 
   it('points a client without a key to its OAuth metadata', async () => {

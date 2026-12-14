@@ -1,5 +1,12 @@
 import type { z } from 'zod';
-import type { agentFromUrlSchema, agentListSchema, agentMoveSchema } from './agent.schema.js';
+import type {
+  agentFileSchema,
+  agentFromUrlSchema,
+  agentListSchema,
+  agentMoveSchema,
+  agentOrderSchema,
+  agentProfileSchema,
+} from './agent.schema.js';
 
 // One limit of the agent API: at most `max` requests in `windowMs` for one key.
 export type AgentLimit = { name: string; max: number; windowMs: number };
@@ -16,3 +23,6 @@ export type AgentContext = {
 export type AgentList = z.output<typeof agentListSchema>;
 export type AgentFromUrl = z.output<typeof agentFromUrlSchema>;
 export type AgentMove = z.output<typeof agentMoveSchema>;
+export type AgentOrder = z.output<typeof agentOrderSchema>;
+export type AgentFile = z.output<typeof agentFileSchema>;
+export type AgentProfile = z.output<typeof agentProfileSchema>;

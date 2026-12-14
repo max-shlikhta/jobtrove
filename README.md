@@ -159,9 +159,16 @@ Open http://localhost:38580 and create an account. The development copy has its 
 Each user creates a personal key in the **AI integrations** section. Only its SHA-256 is stored.
 
 - **MCP server** at `/api/v1/mcp` (Streamable HTTP, stateless). Clients that support OAuth sign
-  in by themselves; others send the key as a bearer token. Tools: `list_stages`,
-  `search_vacancies`, `get_vacancy`, `preview_link`, `add_vacancy_from_url`, `add_vacancy`,
-  `update_vacancy`, `move_vacancy`, `add_note`.
+  in by themselves; others send the key as a bearer token. It can do what the app does:
+  read (`list_stages`, `search_vacancies`, `get_vacancy`, `get_overview`, `get_calendar`,
+  `search_everything`, `get_profile`, `preview_link`), add (`add_vacancy_from_url`,
+  `add_vacancy`, `add_note`, `add_contact`, `add_event`, `add_file`), change (`update_vacancy`,
+  `move_vacancy`, `order_vacancies`, `update_note`, `update_contact`, `update_event`,
+  `update_file`, `rename_stage`, `update_profile`) and delete (`delete_vacancy`, `delete_note`,
+  `delete_contact`, `delete_event`, `delete_file`). A delete tool deletes nothing on its first
+  call: it answers what would go and a signed confirmation, valid for 10 minutes, that the agent
+  sends back only after the person has said yes. Passwords, two-factor, keys and Telegram stay
+  in the app.
 - **Agent API** at `/api/v1/agent`, described by `/api/v1/agent/openapi.json` (request bodies
   are generated from the Zod schemas). It never accepts the browser session and cannot delete
   anything.
