@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { Icon } from '../icon';
 import { Avatar, cx, GoalRing } from '../ui';
 
+import { liveTokenCount } from '@/lib/api-tokens';
 import { useSession } from '@/lib/session';
 import { isProgressStage } from '@/lib/stages';
 import type { NavItem } from './shell.types';
@@ -215,7 +216,7 @@ const AgentTip = ({ connected }: { connected: boolean }) => {
 export const Sidebar = () => {
   const { user, signOut } = useSession();
   const { agents } = useShell();
-  const connected = (agents?.length ?? 0) > 0;
+  const connected = liveTokenCount(agents) > 0;
   const section = useSection();
   const counts = useCounts();
   const t = useTranslations('nav');

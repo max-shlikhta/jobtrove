@@ -178,6 +178,8 @@ export type ChipProps = {
   icon?: IconName | undefined;
   tone?: 'plain' | 'accent' | 'strong';
   className?: string | undefined;
+  // The whole text on hover, for a chip that may be cut short.
+  title?: string | undefined;
 };
 
 export type AvatarProps = { size?: 'sm' | 'md' | 'header' | 'lg' };

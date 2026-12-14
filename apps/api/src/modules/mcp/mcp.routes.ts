@@ -1,8 +1,8 @@
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import { type Request, type Response, Router } from 'express';
+import express, { type Request, type Response, Router } from 'express';
 import { appUrlFor } from '../../shared/http/app-url.js';
 import { getUser } from '../auth/auth.middleware.js';
-import { apiTokenAuth } from '../agent/agent.auth.js';
+import { AGENT_BODY_LIMIT, apiTokenAuth } from '../agent/agent.auth.js';
 import { resourceMetadataUrl } from '../oauth/oauth.routes.js';
 import { createMcpServer } from './mcp.server.js';
 
@@ -11,7 +11,10 @@ import { createMcpServer } from './mcp.server.js';
 export const mcpRouter = Router();
 
 // Without a key, an OAuth client is told where to learn how to sign the person in.
-mcpRouter.use(apiTokenAuth((req) => `Bearer resource_metadata="${resourceMetadataUrl(req)}"`));
+mcpRouter.use(
+  apiTokenAuth({ challenge: (req) => `Bearer resource_metadata="${resourceMetadataUrl(req)}"` }),
+);
+mcpRouter.use(express.json({ limit: AGENT_BODY_LIMIT }));
 
 mcpRouter.post('/', async (req: Request, res: Response) => {
   const server = createMcpServer({
@@ -19,6 +22,7 @@ mcpRouter.post('/', async (req: Request, res: Response) => {
     appUrl: appUrlFor(req),
     limitKey: res.locals.apiToken?.id ?? getUser(res).id,
     locale: getUser(res).locale,
+    canDelete: res.locals.apiToken?.oauthClientId != null,
   });
   const transport = new StreamableHTTPServerTransport({
     sessionIdGenerator: undefined,

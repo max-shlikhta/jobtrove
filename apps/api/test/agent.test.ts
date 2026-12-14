@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 import { agentRateLimit } from '../src/modules/agent/agent.rate-limit.js';
+import { ApiToken } from '../src/modules/api-token/api-token.model.js';
 import { createUser, sessionCookie, setupApi } from './helpers.js';
 
 describe('agent API', () => {
@@ -183,5 +184,202 @@ describe('agent API', () => {
       method: 'DELETE',
     });
     assert.equal(revoke.status, 404);
+  });
+
+  it('makes a key for a short time and tells the agent when it ends', async () => {
+    const created = await request('/api/v1/api-tokens', {
+      method: 'POST',
+      body: { lifetimeMinutes: 30 },
+    });
+    assert.equal(created.status, 201);
+    const left = Date.parse(created.body.data.expiresAt as string) - Date.now();
+    assert.ok(left > 29 * 60_000 && left <= 30 * 60_000, `left ${String(left)}`);
+
+    const call = agent(created.body.data.token as string);
+    const me = await call('/me');
+    assert.equal(me.status, 200);
+    assert.ok([29, 30].includes(me.body.data.key.expiresInMinutes as number));
+    assert.equal(me.headers.get('x-key-expires-at'), created.body.data.expiresAt);
+    assert.ok(Number(me.headers.get('x-key-expires-in')) > 29 * 60);
+
+    // An hour when the person does not choose; only the offered lifetimes are taken.
+    const plain = await request('/api/v1/api-tokens', { method: 'POST', body: {} });
+    const plainLeft = Date.parse(plain.body.data.expiresAt as string) - Date.now();
+    assert.ok(plainLeft > 59 * 60_000 && plainLeft <= 60 * 60_000);
+    const forever = await request('/api/v1/api-tokens', {
+      method: 'POST',
+      body: { lifetimeMinutes: 100_000 },
+    });
+    assert.equal(forever.status, 400);
+
+    await ApiToken.update(
+      { expiresAt: new Date(Date.now() - 1000) },
+      { where: { id: created.body.data.id as string } },
+    );
+    const ended = await call('/me');
+    assert.equal(ended.status, 401);
+    assert.match(ended.body.error.message, /expired/);
+    assert.deepEqual(ended.body.error.details, [{ path: 'key', message: 'expired' }]);
+
+    // An ended key stays listed, marked by its time, and no longer counts against the limit.
+    const list = await request('/api/v1/api-tokens');
+    const listed = list.body.data.find(
+      (token: { id: string }) => token.id === created.body.data.id,
+    );
+    assert.ok(Date.parse(listed.expiresAt as string) < Date.now());
+  });
+
+  it('does everything the app does except deleting', async () => {
+    const call = agent(await makeKey());
+    const created = await call('/vacancies', {
+      method: 'POST',
+      body: { vacancy: { title: 'Backend', companyName: 'Northwind' }, note: 'Перша' },
+    });
+    const id = created.body.data.id as string;
+    const noteId = created.body.data.notes[0].id as string;
+
+    const note = await call(`/vacancies/${id}/notes/${noteId}`, {
+      method: 'PATCH',
+      body: { body: 'Виправлена' },
+    });
+    assert.equal(note.status, 200);
+    assert.equal(note.body.data.body, 'Виправлена');
+
+    const contact = await call(`/vacancies/${id}/contacts`, {
+      method: 'POST',
+      body: { name: 'Олена', role: 'Recruiter' },
+    });
+    assert.equal(contact.status, 201);
+    const contactId = contact.body.data.id as string;
+    const contactPatch = await call(`/vacancies/${id}/contacts/${contactId}`, {
+      method: 'PATCH',
+      body: { email: 'olena@example.com' },
+    });
+    assert.equal(contactPatch.body.data.email, 'olena@example.com');
+
+    const event = await call(`/vacancies/${id}/events`, {
+      method: 'POST',
+      body: {
+        type: 'interview',
+        title: 'Технічна співбесіда',
+        occurredAt: '2026-12-01T10:00:00+02:00',
+      },
+    });
+    assert.equal(event.status, 201);
+    const eventPatch = await call(`/vacancies/${id}/events/${event.body.data.id as string}`, {
+      method: 'PATCH',
+      body: { rating: 4, feedback: 'Добре пройшло' },
+    });
+    assert.equal(eventPatch.status, 200);
+    assert.equal(eventPatch.body.data.rating, 4);
+
+    const file = await call(`/vacancies/${id}/files`, {
+      method: 'POST',
+      body: {
+        name: 'cover.txt',
+        contentType: 'text/plain',
+        contentBase64: Buffer.from('hello').toString('base64'),
+      },
+    });
+    assert.equal(file.status, 201);
+    const filePatch = await call(`/vacancies/${id}/files/${file.body.data.id as string}`, {
+      method: 'PATCH',
+      body: { name: 'cover-letter.txt' },
+    });
+    assert.equal(filePatch.body.data.name, 'cover-letter.txt');
+
+    const renamed = await call('/stages/saved', { method: 'PATCH', body: { name: 'Цікаві' } });
+    assert.equal(renamed.status, 200);
+    assert.equal(renamed.body.data.name, 'Цікаві');
+
+    const second = await call('/vacancies', {
+      method: 'POST',
+      body: { vacancy: { title: 'Frontend', companyName: 'Northwind' } },
+    });
+    const order = await call('/stages/saved/order', {
+      method: 'PUT',
+      body: { ids: [second.body.data.id, id] },
+    });
+    assert.equal(order.status, 200);
+    assert.deepEqual(
+      order.body.data.map((vacancy: { id: string }) => vacancy.id),
+      [second.body.data.id, id],
+    );
+
+    assert.equal((await call('/overview')).status, 200);
+    const calendar = await call(
+      '/calendar?from=2026-11-25T00:00:00%2B02:00&to=2026-12-10T00:00:00%2B02:00',
+    );
+    assert.equal(calendar.status, 200);
+    assert.equal((await call('/search?q=Олена')).body.meta.total >= 1, true);
+
+    const profile = await call('/profile', { method: 'PATCH', body: { weeklyGoal: 15 } });
+    assert.equal(profile.body.data.weeklyGoal, 15);
+    assert.equal((await call('/profile')).body.data.weeklyGoal, 15);
+
+    // Nothing can be deleted with a key: deleting is only for MCP.
+    for (const path of [
+      `/vacancies/${id}`,
+      `/vacancies/${id}/notes/${noteId}`,
+      `/vacancies/${id}/contacts/${contactId}`,
+      `/vacancies/${id}/files/${file.body.data.id as string}`,
+      `/vacancies/${id}/events/${event.body.data.id as string}`,
+    ]) {
+      assert.equal((await call(path, { method: 'DELETE' })).status, 404, path);
+    }
+
+    const after = await call(`/vacancies/${id}`);
+    assert.equal(after.body.data.contacts.length, 1);
+    assert.equal(after.body.data.files.length, 1);
+    const spec = await request('/api/v1/agent/openapi.json', { cookie: null });
+    const methods = Object.values(spec.body.paths as Record<string, object>).flatMap((item) =>
+      Object.keys(item),
+    );
+    assert.equal(methods.includes('delete'), false);
+  });
+
+  it('never lets another account change records through the new calls', async () => {
+    const mine = agent(await makeKey());
+    const created = await mine('/vacancies', {
+      method: 'POST',
+      body: { vacancy: { title: 'QA', companyName: 'Acme' }, note: 'Моя' },
+    });
+    const id = created.body.data.id as string;
+    const noteId = created.body.data.notes[0].id as string;
+    const contact = await mine(`/vacancies/${id}/contacts`, {
+      method: 'POST',
+      body: { name: 'Ігор' },
+    });
+
+    const other = await createUser('third@example.com');
+    const theirs = agent(await makeKey(await sessionCookie(other)));
+    const tries: [string, string, unknown][] = [
+      ['PATCH', `/vacancies/${id}/notes/${noteId}`, { body: 'x' }],
+      ['POST', `/vacancies/${id}/contacts`, { name: 'x' }],
+      ['PATCH', `/vacancies/${id}/contacts/${contact.body.data.id as string}`, { name: 'x' }],
+      [
+        'POST',
+        `/vacancies/${id}/events`,
+        { type: 'message', title: 'x', occurredAt: '2026-12-01T10:00:00+02:00' },
+      ],
+      [
+        'POST',
+        `/vacancies/${id}/files`,
+        { name: 'x.txt', contentBase64: Buffer.from('x').toString('base64') },
+      ],
+    ];
+
+    for (const [method, path, body] of tries) {
+      assert.equal((await theirs(path, { method, body })).status, 404, `${method} ${path}`);
+    }
+
+    assert.equal(
+      (await theirs('/stages/saved/order', { method: 'PUT', body: { ids: [id] } })).status >= 400,
+      true,
+    );
+    assert.equal((await theirs('/search?q=Ігор')).body.meta.total, 0);
+    const still = await mine(`/vacancies/${id}`);
+    assert.equal(still.body.data.notes[0].body, 'Моя');
+    assert.equal(still.body.data.contacts[0].name, 'Ігор');
   });
 });

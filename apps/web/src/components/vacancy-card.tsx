@@ -179,7 +179,7 @@ export const VacancyCard = ({
       <span className="flex items-start gap-[11px]">
         <CompanyTile name={company} company={vacancy.company} />
         <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-          <span className="text-[14.5px] leading-[1.3] font-extrabold tracking-[-0.01em]">
+          <span className="text-[14.5px] leading-[1.3] font-extrabold tracking-[-0.01em] wrap-anywhere">
             {vacancy.title}
           </span>
           <span className="truncate text-[12.5px] font-semibold text-muted-foreground">
@@ -188,19 +188,23 @@ export const VacancyCard = ({
         </span>
       </span>
       {(salary ?? place) && (
-        <span className="flex flex-wrap gap-1.5">
+        <span className="flex min-w-0 flex-wrap gap-1.5">
           {salary && (
             <Chip icon="money" tone="strong">
               {salary}
             </Chip>
           )}
-          {place && <Chip icon={place.icon}>{place.text}</Chip>}
+          {place && (
+            <Chip icon={place.icon} title={place.text}>
+              {place.text}
+            </Chip>
+          )}
         </span>
       )}
       {status.tone === 'plain' ? (
         <span className="flex items-center gap-[7px] text-[12.5px] font-semibold text-muted-foreground">
-          <Icon name={status.icon} size={14} />
-          <span>{status.text}</span>
+          <Icon name={status.icon} size={14} className="shrink-0" />
+          <span className="min-w-0 wrap-anywhere">{status.text}</span>
         </span>
       ) : (
         <span
@@ -209,8 +213,8 @@ export const VacancyCard = ({
             BOXES[status.tone],
           )}
         >
-          <Icon name={status.icon} size={14} strokeWidth={2.2} />
-          <span>{status.text}</span>
+          <Icon name={status.icon} size={14} strokeWidth={2.2} className="shrink-0" />
+          <span className="min-w-0 wrap-anywhere">{status.text}</span>
         </span>
       )}
     </Link>

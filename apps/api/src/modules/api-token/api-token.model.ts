@@ -7,7 +7,8 @@ import {
 } from 'sequelize';
 import { sequelize } from '../../database/sequelize.js';
 
-// A personal key an AI agent or a script uses for the agent API (modules/agent).
+// A key an AI agent uses: made by the person for an outside agent (the agent API, short-lived), or
+// given to an MCP connector through OAuth (no end).
 export class ApiToken extends Model<InferAttributes<ApiToken>, InferCreationAttributes<ApiToken>> {
   declare id: CreationOptional<string>;
   declare userId: string;
@@ -20,6 +21,8 @@ export class ApiToken extends Model<InferAttributes<ApiToken>, InferCreationAttr
   declare lastUsedAt: CreationOptional<Date | null>;
   // The app that got this key through OAuth (an MCP connector); null for a key the person made.
   declare oauthClientId: CreationOptional<string | null>;
+  // When a key made for an outside agent stops working; null for a connector's key (no end).
+  declare expiresAt: CreationOptional<Date | null>;
   declare createdAt: CreationOptional<Date>;
   declare updatedAt: CreationOptional<Date>;
 }
@@ -33,6 +36,7 @@ ApiToken.init(
     tokenHint: { type: DataTypes.STRING(8), allowNull: false },
     lastUsedAt: { type: DataTypes.DATE, allowNull: true },
     oauthClientId: { type: DataTypes.STRING(64), allowNull: true },
+    expiresAt: { type: DataTypes.DATE, allowNull: true },
     createdAt: DataTypes.DATE,
     updatedAt: DataTypes.DATE,
   },

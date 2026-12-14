@@ -94,7 +94,8 @@ export const oauthProvider: OAuthServerProvider = {
     return { access_token: token, token_type: 'bearer' };
   },
 
-  // Keys do not expire (the person revokes them in the profile), so there is nothing to refresh.
+  // A connector's key does not expire (the person revokes it in the profile), so there is
+  // nothing to refresh. Only personal keys made for outside agents have a short life.
   exchangeRefreshToken: () => Promise.reject(new UnsupportedGrantTypeError('No refresh tokens')),
 
   verifyAccessToken: async (token): Promise<AuthInfo> => {

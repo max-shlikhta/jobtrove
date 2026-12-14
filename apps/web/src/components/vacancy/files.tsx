@@ -1,21 +1,124 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { type ChangeEvent, useRef, useState } from 'react';
+import { type ChangeEvent, type SubmitEvent, useRef, useState } from 'react';
 import { api, ApiError } from '@/lib/api';
-import { useFormat } from '@/lib/format';
+import { fromDayInput, toDayInput, todayInput, useFormat } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import { Icon } from '../icon';
-import { Button, Card, ErrorNote, IconButton } from '../ui';
+import type { VacancyFile } from '@/lib/types';
+import { Button, Card, ErrorNote, Field, IconButton, Input, Sheet } from '../ui';
 import type { VacancyPartProps } from './vacancy.types';
 
 const MAX_BYTES = 8 * 1024 * 1024;
+
+type FileSheetProps = {
+  vacancyId: string;
+  file: VacancyFile;
+  onClose: () => void;
+  onSaved: () => void;
+};
+
+// A file's name and the day it was sent can be corrected; the file itself is removed from here.
+const FileSheet = ({ vacancyId, file, onClose, onSaved }: FileSheetProps) => {
+  const [name, setName] = useState(file.name);
+  const [day, setDay] = useState(toDayInput(file.sentAt));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const t = useTranslations('files');
+  const { errorMessage } = useLabels();
+
+  const run = async (task: () => Promise<unknown>) => {
+    setBusy(true);
+    setError(null);
+
+    try {
+      await task();
+      onSaved();
+    } catch (caught) {
+      setError(caught);
+      setBusy(false);
+    }
+  };
+
+  const submit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void run(() =>
+      api(`/vacancies/${vacancyId}/files/${file.id}`, {
+        method: 'PATCH',
+        body: { name: name.trim(), sentAt: fromDayInput(day, file.sentAt) },
+      }),
+    );
+  };
+
+  const remove = () => {
+    if (window.confirm(t('confirmDelete', { name: file.name }))) {
+      void run(() => api(`/vacancies/${vacancyId}/files/${file.id}`, { method: 'DELETE' }));
+    }
+  };
+
+  return (
+    <Sheet
+      open
+      title={t('editTitle')}
+      onClose={onClose}
+      footer={
+        <>
+          <Button
+            variant="danger"
+            icon="trash"
+            disabled={busy}
+            onClick={remove}
+            className="mr-auto"
+          >
+            {t('remove')}
+          </Button>
+          <Button type="submit" form="file-form" variant="primary" busy={busy} icon="check">
+            {t('save')}
+          </Button>
+        </>
+      }
+    >
+      <form id="file-form" onSubmit={submit} className="flex flex-col gap-4">
+        <Field label={t('name')}>
+          {(id) => (
+            <Input
+              id={id}
+              required
+              maxLength={255}
+              value={name}
+              onChange={(event) => {
+                setName(event.target.value);
+              }}
+            />
+          )}
+        </Field>
+        <Field label={t('sentOn')}>
+          {(id) => (
+            <Input
+              id={id}
+              type="date"
+              required
+              max={todayInput()}
+              value={day}
+              onChange={(event) => {
+                setDay(event.target.value);
+              }}
+            />
+          )}
+        </Field>
+        {error !== null && <ErrorNote>{errorMessage(error)}</ErrorNote>}
+      </form>
+    </Sheet>
+  );
+};
 
 // What was sent to the company (CV, cover letter, a test task): kept here to download again.
 export const Files = ({ vacancy, reload }: VacancyPartProps) => {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [editing, setEditing] = useState<VacancyFile | null>(null);
   const t = useTranslations('files');
   const format = useFormat();
   const { errorMessage } = useLabels();
@@ -103,14 +206,12 @@ export const Files = ({ vacancy, reload }: VacancyPartProps) => {
                 <Icon name="download" size={17} />
               </a>
               <IconButton
-                icon="trash"
+                icon="edit"
                 size="sm"
                 variant="ghost"
-                label={t('delete', { name: file.name })}
+                label={t('edit', { name: file.name })}
                 onClick={() => {
-                  void api(`/vacancies/${vacancy.id}/files/${file.id}`, { method: 'DELETE' }).then(
-                    reload,
-                  );
+                  setEditing(file);
                 }}
               />
             </li>
@@ -118,6 +219,19 @@ export const Files = ({ vacancy, reload }: VacancyPartProps) => {
         </ul>
       )}
       {error && <ErrorNote>{error}</ErrorNote>}
+      {editing && (
+        <FileSheet
+          vacancyId={vacancy.id}
+          file={editing}
+          onClose={() => {
+            setEditing(null);
+          }}
+          onSaved={() => {
+            setEditing(null);
+            reload();
+          }}
+        />
+      )}
     </Card>
   );
 };

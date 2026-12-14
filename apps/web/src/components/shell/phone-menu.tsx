@@ -8,6 +8,7 @@ import { Icon } from '../icon';
 import { LanguagePicker } from '../language-switch';
 import { ThemeToggle } from '../theme-toggle';
 import { Avatar, cx, Search } from '../ui';
+import { liveTokenCount } from '@/lib/api-tokens';
 import { useSession } from '@/lib/session';
 import type { HomeScreenWay } from '@/lib/home-screen.types';
 import type { MenuRowProps, NavItem } from './shell.types';
@@ -94,7 +95,7 @@ export const PhoneMenu = () => {
       href: '/integrations',
       label: t('ai'),
       icon: 'sparkle',
-      highlight: (agents?.length ?? 0) > 0,
+      highlight: liveTokenCount(agents) > 0,
     },
     { key: 'help', href: '/help', label: t('help'), icon: 'help' },
   ];

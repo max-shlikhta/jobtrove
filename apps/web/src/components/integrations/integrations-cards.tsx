@@ -3,18 +3,29 @@
 import { useTranslations } from 'next-intl';
 import { type SubmitEvent, useState } from 'react';
 import { useAgentPrompt } from '@/lib/agent-prompt';
+import { DEFAULT_KEY_LIFETIME, KEY_LIFETIMES } from '@/lib/api-tokens';
 import { api } from '@/lib/api';
 import { useFormat } from '@/lib/format';
 import { useLabels } from '@/lib/labels';
 import type { ApiToken, CreatedApiToken } from '@/lib/types';
+import { useNow } from '@/lib/use-now';
 import { Icon } from '../icon';
-import { Button, Card, ErrorNote, Field, IconButton, Input, Skeleton } from '../ui';
+import { Button, Card, cx, ErrorNote, Field, IconButton, Input, Segmented, Skeleton } from '../ui';
 import { useShell } from '../shell/shell-context';
 import type { CopiedItem, TokenListProps } from './integrations.types';
 
 const TokenList = ({ tokens, busy, onRevoke }: TokenListProps) => {
   const t = useTranslations('integrations');
   const format = useFormat();
+  const now = useNow();
+
+  // A personal key lives for one sitting: how long it has left, or that it has ended.
+  const expiry = (expiresAt: string) => {
+    const left = format.countdown(expiresAt, new Date(now));
+    return left
+      ? t('expiresIn', { left, when: format.when(expiresAt) })
+      : t('expired', { when: format.when(expiresAt) });
+  };
 
   return (
     <ul className="flex flex-col divide-y divide-divider">
@@ -30,6 +41,16 @@ const TokenList = ({ tokens, busy, onRevoke }: TokenListProps) => {
             <span className="truncate text-[14px] font-bold">
               {token.name} <span className="font-mono text-muted-foreground">…{token.hint}</span>
             </span>
+            {token.expiresAt && (
+              <span
+                className={cx(
+                  'text-[12.5px] font-bold',
+                  Date.parse(token.expiresAt) > now ? 'text-accent-text' : 'text-muted-foreground',
+                )}
+              >
+                {expiry(token.expiresAt)}
+              </span>
+            )}
             <span className="text-[12.5px] text-muted-foreground">
               {token.lastUsedAt ? t('used', { ago: format.ago(token.lastUsedAt) }) : t('unused')}
             </span>
@@ -136,16 +157,19 @@ export const ConnectorCard = () => {
   );
 };
 
-// Personal keys for any other agent that can make web requests: it reads and adds vacancies with
-// one, following the instruction copied from here.
+// Personal keys for any other agent that can make web requests: it works with the person's
+// vacancies through one, following the instruction copied from here. A key lives only for the
+// sitting the person picks (30 minutes to 8 hours); then the agent asks for a new one.
 export const KeysCard = () => {
   const { agents } = useShell();
   const { busy, setBusy, copied, setCopied, error, setError, copy, revoke, refreshAgents } =
     useTokenActions();
   const [name, setName] = useState('');
+  const [lifetime, setLifetime] = useState<number>(DEFAULT_KEY_LIFETIME);
   const [created, setCreated] = useState<CreatedApiToken | null>(null);
   const t = useTranslations('integrations');
   const agentPrompt = useAgentPrompt();
+  const format = useFormat();
   const { errorMessage, fieldError } = useLabels();
   const origin = typeof window === 'undefined' ? '' : window.location.origin;
   const keys = agents?.filter((token) => !token.viaOAuth);
@@ -159,7 +183,7 @@ export const KeysCard = () => {
     try {
       const token = await api<CreatedApiToken>('/api-tokens', {
         method: 'POST',
-        body: name.trim() ? { name: name.trim() } : {},
+        body: { ...(name.trim() && { name: name.trim() }), lifetimeMinutes: lifetime },
       });
       setCreated(token);
       setName('');
@@ -174,7 +198,7 @@ export const KeysCard = () => {
   return (
     <Card title={t('keyTitle')} subtitle={t('keySubtitle')}>
       <ol className="flex flex-col gap-2.5">
-        {[t('keyStep1'), t('keyStep2'), t('keyStep3')].map((step, index) => (
+        {[t('keyStep1'), t('keyStep2'), t('keyStep3'), t('keyStep4')].map((step, index) => (
           <li key={step} className="flex gap-3 text-[13.5px] leading-relaxed">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[12px] font-extrabold text-accent-text">
               {index + 1}
@@ -189,6 +213,11 @@ export const KeysCard = () => {
           <span className="text-[13.5px] font-extrabold text-accent-ink">
             {t('created', { name: created.name })}
           </span>
+          {created.expiresAt && (
+            <span className="text-[13px] font-semibold text-accent-ink-2">
+              {t('createdUntil', { when: format.when(created.expiresAt) })}
+            </span>
+          )}
           <code className="rounded-xl bg-surface px-3 py-2 font-mono text-[12.5px] break-all text-foreground">
             {created.token}
           </code>
@@ -197,7 +226,12 @@ export const KeysCard = () => {
               variant="primary"
               size="sm"
               icon={copied === 'prompt' ? 'check' : 'sparkle'}
-              onClick={() => void copy('prompt', agentPrompt(origin, created.token))}
+              onClick={() =>
+                void copy(
+                  'prompt',
+                  agentPrompt(origin, { key: created.token, expiresAt: created.expiresAt }),
+                )
+              }
             >
               {copied === 'prompt' ? t('promptCopied') : t('copyPrompt')}
             </Button>
@@ -246,6 +280,26 @@ export const KeysCard = () => {
             />
           )}
         </Field>
+        <div className="flex flex-col gap-1.5">
+          <span className="text-[13px] font-bold text-secondary-foreground">
+            {t('lifetimeLabel')}
+          </span>
+          <Segmented
+            label={t('lifetimeLabel')}
+            size="sm"
+            value={String(lifetime)}
+            options={KEY_LIFETIMES.map((minutes) => ({
+              id: String(minutes),
+              label: t(`lifetimes.${minutes}`),
+            }))}
+            onChange={(value) => {
+              setLifetime(Number(value));
+            }}
+          />
+          <span className="text-[12.5px] leading-relaxed text-muted-foreground">
+            {t('lifetimeHint')}
+          </span>
+        </div>
         <div className="flex flex-wrap gap-2">
           <Button type="submit" variant="primary" size="sm" icon="key" busy={busy === 'create'}>
             {t('create')}
