@@ -106,6 +106,13 @@ const confirmDelete = async (
   code: string | undefined,
   { describe, remove }: { describe: () => Promise<unknown>; remove: () => Promise<unknown> },
 ) => {
+  if (!context.canDelete) {
+    throw new AppError(
+      'FORBIDDEN',
+      'A personal key cannot delete: the person deletes in the app or through the MCP connector',
+    );
+  }
+
   const record = await describe();
 
   if (!code) {

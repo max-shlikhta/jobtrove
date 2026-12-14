@@ -28,14 +28,20 @@ imports it within seconds; if it is not running, start it. Check `inbox/processe
 
 ## Agent API
 
-AI agents work with a person's data through `/api/v1/agent` (`apps/api/src/modules/agent`),
-signed with a personal key from Profile > «Інтеграції з AI» (`modules/api-token`, only the
-SHA-256 kept). It never accepts the session cookie, cannot delete anything, and is described by
-the public `/api/v1/agent/openapi.json` (request bodies generated from the Zod schemas). The
-instruction agents get is `agentPrompt.text` in `locales/<lang>.json` (built by `apps/web/src/lib/agent-prompt.ts`). The MCP server
-(`modules/mcp`) shares `agentService` and covers everything the app does; its delete tools work in two
-steps (`agent/agent.confirm.ts`): the first call deletes nothing and returns a signed confirmation, sent
-back only after the person's explicit yes. Every new action in the app gets an MCP tool too.
+AI agents work with a person's data in two ways. The REST API `/api/v1/agent`
+(`apps/api/src/modules/agent`) is signed with a short-lived personal key from «Інтеграції з AI»
+(`modules/api-token`, only the SHA-256 kept, 30 min to 8 h, `expires_at`). It never accepts the
+session cookie or a connector's key, can do everything the MCP server does except delete, and is
+described by the public `/api/v1/agent/openapi.json` (request bodies generated from the Zod
+schemas). Every answer carries `X-Key-Expires-At` / `X-Key-Expires-In`; an ended key answers 401
+with `details: [{ path: 'key', message: 'expired' }]`. The instruction agents get is
+`agentPrompt.text` in `locales/<lang>.json` (built by `apps/web/src/lib/agent-prompt.ts`, with
+the key's end time). The MCP server (`modules/mcp`) shares `agentService` and covers everything
+the app does; OAuth connector keys (`oauth_client_id`) do not expire. Only they get the delete tools
+(`AgentContext.canDelete`; a personal key never deletes anywhere), which work in two
+steps (`agent/agent.confirm.ts`): the first call deletes nothing and returns a signed
+confirmation, sent back only after the person's explicit yes. Every new action in the app gets an
+MCP tool and, unless it deletes, an agent API route too.
 
 ## Two copies of the app
 

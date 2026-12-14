@@ -4,13 +4,14 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Icon } from '../icon';
 import { cx } from '../ui';
+import { liveTokenCount } from '@/lib/api-tokens';
 import { useShell } from '../shell/shell-context';
 
 // The AI integrations have a page of their own; the profile keeps a way there with their state.
 export const IntegrationsLinkCard = () => {
   const { agents } = useShell();
   const t = useTranslations('integrationsPage');
-  const count = agents?.length ?? 0;
+  const count = liveTokenCount(agents);
 
   return (
     <Link

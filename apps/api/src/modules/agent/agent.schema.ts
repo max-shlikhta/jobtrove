@@ -35,21 +35,29 @@ export const confirmationField = z
     'Leave out on the first call: nothing is deleted, and the answer gives this code. Send it only after the person has explicitly confirmed this deletion in their own words.',
   );
 
-export const agentOrderSchema = z.strictObject({
-  stage: stageKey,
-  ids: z.array(uuid).min(1).max(500).describe('The vacancy ids of the column, from the top'),
-});
+const orderIds = z
+  .array(uuid)
+  .min(1)
+  .max(500)
+  .describe('The vacancy ids of the column, from the top');
 
-export const agentRenameStageSchema = z.strictObject({
-  stage: stageKey,
-  name: z
-    .string()
-    .trim()
-    .min(1)
-    .max(60)
-    .nullable()
-    .describe('The new name; null brings back the default name'),
-});
+export const agentOrderIdsSchema = z.strictObject({ ids: orderIds });
+
+export const agentOrderSchema = z.strictObject({ stage: stageKey, ids: orderIds });
+
+const stageNameField = z
+  .string()
+  .trim()
+  .min(1)
+  .max(60)
+  .nullable()
+  .describe('The new name; null brings back the default name');
+
+export const agentRenameSchema = z.strictObject({ name: stageNameField });
+
+export const agentRenameStageSchema = z.strictObject({ stage: stageKey, name: stageNameField });
+
+export const agentSearchSchema = z.strictObject({ q: z.string().trim().min(1).max(100) });
 
 export const agentCalendarSchema = z
   .strictObject({

@@ -18,6 +18,9 @@ export type AgentContext = {
   appUrl: string;
   limitKey: string;
   locale: string | null;
+  // Only an MCP connector (signed in through OAuth) may delete, and only with the person's yes;
+  // a personal key for an outside agent never can.
+  canDelete: boolean;
 };
 
 export type AgentList = z.output<typeof agentListSchema>;

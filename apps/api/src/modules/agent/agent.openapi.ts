@@ -1,11 +1,18 @@
 import { z } from 'zod';
+import { createContactSchema, updateContactSchema } from '../contact/contact.schema.js';
+import { updateFileSchema } from '../file/file.service.js';
+import { createEventSchema, updateEventSchema } from '../timeline/timeline.schema.js';
 import { vacancyImportSchema } from '../vacancy/vacancy.import.schema.js';
 import { updateVacancySchema } from '../vacancy/vacancy.schema.js';
 import {
+  agentFileSchema,
   agentFromUrlSchema,
   agentLinkSchema,
   agentMoveSchema,
   agentNoteSchema,
+  agentOrderIdsSchema,
+  agentProfileSchema,
+  agentRenameSchema,
 } from './agent.schema.js';
 
 // Request bodies come from the same Zod schemas the API checks, so the description cannot drift
@@ -62,11 +69,21 @@ const errors = {
   '429': error,
 };
 
-const idParameter = {
-  name: 'vacancyId',
+const pathId = (name: string) => ({
+  name,
   in: 'path',
   required: true,
   schema: { type: 'string', format: 'uuid' },
+});
+
+const idParameter = pathId('vacancyId');
+
+const stageParameter = {
+  name: 'stage',
+  in: 'path',
+  required: true,
+  description: 'A stage key',
+  schema: { type: 'string' },
 };
 
 export const agentOpenApi = (serverUrl: string) => ({
@@ -75,10 +92,18 @@ export const agentOpenApi = (serverUrl: string) => ({
     title: 'Jobtrove agent API',
     version: '1.0.0',
     description: [
-      "Read and update one person's job search in Jobtrove: vacancies, their stages, notes.",
-      'Sign every request with the personal key from Profile > Integrations:',
+      "Read and update one person's job search in Jobtrove: vacancies, stages, notes, contacts,",
+      'timeline events with interview feedback, files, the overview, the calendar and the profile.',
+      'Sign every request with the personal key from Profile > AI integrations:',
       '`Authorization: Bearer ofl_…`. JSON in, JSON out: `{ data }`, lists `{ data, meta }`,',
       'errors `{ error: { code, message, details? } }`.',
+      'The key lives for a short time the person chose (30 minutes to 8 hours). Every answer has',
+      '`X-Key-Expires-At` (ISO time) and `X-Key-Expires-In` (seconds); `GET /me` gives',
+      '`key.expiresAt` and `key.expiresInMinutes`. Tell the person about 10 minutes before it ends.',
+      'Once it has ended, requests get 401 with `details: [{ path: "key", message: "expired" }]`:',
+      'ask the person to create a new key and give it to you, then go on.',
+      'Nothing can be deleted through this API: deleting is only for the MCP server, with the',
+      "person's explicit yes.",
       'Before adding a vacancy, check `GET /vacancies?url=` so it is not added twice.',
       'Write only what the job page states; leave out what it does not say.',
       'Limits: 120 requests a minute, 20 of them may open outside pages.',
@@ -123,7 +148,9 @@ export const agentOpenApi = (serverUrl: string) => ({
         operationId: 'getMe',
         summary: 'Whose account the key opens',
         responses: {
-          '200': ok('The account: name, email, language (write in it), and the key name'),
+          '200': ok(
+            'The account: name, email, language (write in it), and the key: name, expiresAt, expiresInMinutes',
+          ),
           '401': error,
         },
       },
@@ -135,6 +162,85 @@ export const agentOpenApi = (serverUrl: string) => ({
         description:
           'Each stage has a stable `key` (saved, applied, screening, technical, test_task, final, offer, rejected, archived) used everywhere else, and a `name` the person may rename.',
         responses: { '200': ok('Stages: key, name, kind, position'), '401': error },
+      },
+    },
+    '/stages/{stage}': {
+      parameters: [stageParameter],
+      patch: {
+        operationId: 'renameStage',
+        summary: 'Rename a stage; null brings back its default name',
+        requestBody: jsonBody(agentRenameSchema),
+        responses: { '200': ok('The stage'), ...errors },
+      },
+    },
+    '/stages/{stage}/order': {
+      parameters: [stageParameter],
+      put: {
+        operationId: 'orderStage',
+        summary: "Put a board column's cards in this order",
+        description: 'The ids of the vacancies in that stage, from the top.',
+        requestBody: jsonBody(agentOrderIdsSchema),
+        responses: { '200': ok('The column in its new order'), ...errors },
+      },
+    },
+    '/overview': {
+      get: {
+        operationId: 'getOverview',
+        summary: 'The home page: weekly goal, funnel, what needs attention, upcoming events',
+        responses: { '200': ok('The overview; stages by key'), '401': error },
+      },
+    },
+    '/calendar': {
+      get: {
+        operationId: 'getCalendar',
+        summary: 'Interviews, deadlines and next steps between two times (at most 120 days)',
+        parameters: [
+          {
+            name: 'from',
+            in: 'query',
+            required: true,
+            description: 'ISO time with offset, e.g. 2026-12-01T00:00:00+02:00',
+            schema: { type: 'string', format: 'date-time' },
+          },
+          {
+            name: 'to',
+            in: 'query',
+            required: true,
+            schema: { type: 'string', format: 'date-time' },
+          },
+        ],
+        responses: {
+          '200': ok('Calendar items with the vacancy, its stage key and appUrl'),
+          ...errors,
+        },
+      },
+    },
+    '/search': {
+      get: {
+        operationId: 'search',
+        summary: 'Search everything: vacancies, notes, contacts, events',
+        parameters: [
+          {
+            name: 'q',
+            in: 'query',
+            required: true,
+            schema: { type: 'string', minLength: 1, maxLength: 100 },
+          },
+        ],
+        responses: { '200': ok('Hits with the vacancy and its appUrl'), ...errors },
+      },
+    },
+    '/profile': {
+      get: {
+        operationId: 'getProfile',
+        summary: "The person's name, headline, weekly goal and language",
+        responses: { '200': ok('The profile'), '401': error },
+      },
+      patch: {
+        operationId: 'updateProfile',
+        summary: 'Change the name, headline or weekly goal',
+        requestBody: jsonBody(agentProfileSchema),
+        responses: { '200': ok('The profile'), ...errors },
       },
     },
     '/vacancies': {
@@ -240,6 +346,71 @@ export const agentOpenApi = (serverUrl: string) => ({
         summary: 'Add a note to a vacancy',
         requestBody: jsonBody(agentNoteSchema),
         responses: { '201': ok('The note'), ...errors },
+      },
+    },
+    '/vacancies/{vacancyId}/notes/{noteId}': {
+      parameters: [idParameter, pathId('noteId')],
+      patch: {
+        operationId: 'updateNote',
+        summary: "Change a note's text",
+        requestBody: jsonBody(agentNoteSchema),
+        responses: { '200': ok('The note'), ...errors },
+      },
+    },
+    '/vacancies/{vacancyId}/contacts': {
+      parameters: [idParameter],
+      post: {
+        operationId: 'addContact',
+        summary: 'Add a contact (a recruiter, an interviewer)',
+        requestBody: jsonBody(createContactSchema),
+        responses: { '201': ok('The contact'), ...errors },
+      },
+    },
+    '/vacancies/{vacancyId}/contacts/{contactId}': {
+      parameters: [idParameter, pathId('contactId')],
+      patch: {
+        operationId: 'updateContact',
+        summary: 'Change some fields of a contact',
+        requestBody: jsonBody(updateContactSchema),
+        responses: { '200': ok('The contact'), ...errors },
+      },
+    },
+    '/vacancies/{vacancyId}/events': {
+      parameters: [idParameter],
+      post: {
+        operationId: 'addEvent',
+        summary: 'Add a timeline event: an interview, a call, a test task, with feedback',
+        requestBody: jsonBody(createEventSchema),
+        responses: { '201': ok('The event'), ...errors },
+      },
+    },
+    '/vacancies/{vacancyId}/events/{eventId}': {
+      parameters: [idParameter, pathId('eventId')],
+      patch: {
+        operationId: 'updateEvent',
+        summary: 'Change an event',
+        description:
+          'Events written by the system (created, stage) keep their text; only their date can be corrected, never into the future.',
+        requestBody: jsonBody(updateEventSchema),
+        responses: { '200': ok('The event'), '403': error, ...errors },
+      },
+    },
+    '/vacancies/{vacancyId}/files': {
+      parameters: [idParameter],
+      post: {
+        operationId: 'addFile',
+        summary: 'Attach a file (at most 8 MB), sent as base64',
+        requestBody: jsonBody(agentFileSchema),
+        responses: { '201': ok('The file'), '413': error, ...errors },
+      },
+    },
+    '/vacancies/{vacancyId}/files/{fileId}': {
+      parameters: [idParameter, pathId('fileId')],
+      patch: {
+        operationId: 'updateFile',
+        summary: 'Rename a file or change when it was sent',
+        requestBody: jsonBody(updateFileSchema),
+        responses: { '200': ok('The file'), ...errors },
       },
     },
   },

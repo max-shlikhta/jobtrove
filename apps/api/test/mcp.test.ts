@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { createHash, randomBytes } from 'node:crypto';
 import { beforeEach, describe, it } from 'node:test';
 import { agentRateLimit } from '../src/modules/agent/agent.rate-limit.js';
+import { apiTokenService } from '../src/modules/api-token/api-token.service.js';
+import { User } from '../src/modules/auth/user.model.js';
+import { OAuthClient } from '../src/modules/oauth/oauth-client.model.js';
 import { oauthStore } from '../src/modules/oauth/oauth.store.js';
 import { createUser, sessionCookie, setupApi } from './helpers.js';
 
@@ -39,8 +42,37 @@ describe('MCP server and OAuth', () => {
     return created.body.data.token as string;
   };
 
+  // The key an app gets once the person allows it: the only kind that may delete.
+  const connectorKey = async (email = 'max@example.com') => {
+    const user = await User.findOne({ where: { email } });
+    assert.ok(user);
+    const clientId = `client-${randomBytes(6).toString('hex')}`;
+    await OAuthClient.create({ id: clientId, clientSecret: null, metadata: {} });
+    return (await apiTokenService.issueForClient(user.id, clientId, 'Claude')).token;
+  };
+
+  it('gives delete tools only to a connector, never to a personal key', async () => {
+    const toolNames = async (token: string) =>
+      ((await rpc(token, 'tools/list')).body.result.tools as { name: string }[]).map(
+        (tool) => tool.name,
+      );
+    const personal = await personalKey();
+    const personalTools = await toolNames(personal);
+    assert.ok(personalTools.includes('update_note'));
+    assert.equal(
+      personalTools.some((name) => name.startsWith('delete_')),
+      false,
+    );
+    const refused = await rpc(personal, 'tools/call', {
+      name: 'delete_vacancy',
+      arguments: { id: '00000000-0000-4000-8000-000000000000' },
+    });
+    assert.equal(refused.body.result.isError, true);
+    assert.ok((await toolNames(await connectorKey())).includes('delete_vacancy'));
+  });
+
   it('lists its tools and works on the key owner’s vacancies only', async () => {
-    const key = await personalKey();
+    const key = await connectorKey();
     const tools = await rpc(key, 'tools/list');
     const names = (tools.body.result.tools as { name: string }[]).map((tool) => tool.name);
     assert.ok(names.includes('add_vacancy_from_url'));
@@ -158,7 +190,7 @@ describe('MCP server and OAuth', () => {
   });
 
   it('deletes only on the second call, with the confirmation the first one gave', async () => {
-    const key = await personalKey();
+    const key = await connectorKey();
     const added = await callTool(key, 'add_vacancy', {
       vacancy: { title: 'Backend Engineer', companyName: 'Polar Pay' },
       note: 'Keep me',
@@ -191,7 +223,8 @@ describe('MCP server and OAuth', () => {
     assert.equal(wrongRecord.isError, true);
 
     // Nor does it work for another person.
-    const other = await personalKey(await sessionCookie(await createUser('other4@example.com')));
+    await createUser('other4@example.com');
+    const other = await connectorKey('other4@example.com');
     const stranger = await callTool(other, 'delete_note', {
       vacancyId: id,
       noteId,
@@ -302,6 +335,14 @@ describe('MCP server and OAuth', () => {
     const keys = await request('/api/v1/api-tokens');
     assert.equal(keys.body.data[0].name, 'Claude');
     assert.equal(keys.body.data[0].viaOAuth, true);
+    // A connector's key has no end, and works only on the MCP endpoint.
+    assert.equal(keys.body.data[0].expiresAt, null);
+    const rest = await request('/api/v1/agent/me', {
+      cookie: null,
+      headers: { authorization: `Bearer ${accessToken}` },
+    });
+    assert.equal(rest.status, 401);
+    assert.match(rest.body.error.message, /MCP/);
   });
 
   // The token endpoint takes a form, as OAuth requires.

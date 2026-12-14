@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { VacancyForm } from '../vacancy-form';
 import { CommandPalette } from './command-palette';
+import { liveTokenCount } from '@/lib/api-tokens';
 import type { ApiToken, Dashboard } from '@/lib/types';
 import { useResource } from '@/lib/use-resource';
 import { useSlimBars } from '@/lib/use-slim-bars';
@@ -176,7 +177,7 @@ export const ShellProvider = ({ children }: { children: ReactNode }) => {
         open={adding !== null}
         stageId={adding?.stageId}
         initialUrl={adding?.url}
-        agentConnected={(agents?.length ?? 0) > 0}
+        agentConnected={liveTokenCount(agents) > 0}
         onClose={() => {
           setAdding(null);
         }}

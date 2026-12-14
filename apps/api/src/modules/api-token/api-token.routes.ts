@@ -4,10 +4,18 @@ import { parseBody, parseId } from '../../shared/http/request.js';
 import { translate } from '../../shared/i18n.js';
 import { text } from '../../shared/schemas.js';
 import { getUser } from '../auth/auth.middleware.js';
-import { apiTokenService, toApiTokenDto } from './api-token.service.js';
+import { apiTokenService, KEY_LIFETIMES, toApiTokenDto } from './api-token.service.js';
 
 // The name only tells keys apart in the list; a key made with one click gets a plain one.
-const createSchema = z.strictObject({ name: text(60).optional() });
+// lifetimeMinutes: how long the key works, one of KEY_LIFETIMES (an hour when left out).
+const createSchema = z.strictObject({
+  name: text(60).optional(),
+  lifetimeMinutes: z
+    .number()
+    .int()
+    .refine((value) => (KEY_LIFETIMES as readonly number[]).includes(value), 'Unknown lifetime')
+    .optional(),
+});
 
 // The person's own keys, managed from the profile with their session (never with a key).
 export const apiTokenRouter = Router();
@@ -18,12 +26,13 @@ apiTokenRouter.get('/', async (_req: Request, res: Response) => {
 });
 
 apiTokenRouter.post('/', async (req: Request, res: Response) => {
-  const { name } = parseBody(req, createSchema);
+  const { name, lifetimeMinutes } = parseBody(req, createSchema);
   const user = getUser(res);
   res.status(201).json({
     data: await apiTokenService.create(
       user.id,
       name ?? translate(user.locale, 'server.apiToken.defaultName'),
+      lifetimeMinutes,
     ),
   });
 });
