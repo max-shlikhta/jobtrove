@@ -135,7 +135,7 @@ export const AttentionList = ({ data, onChanged }: AttentionProps) => {
                 <Link href={`/vacancies/${item.vacancyId}`} className="flex items-center gap-3">
                   <CompanyTile name={item.company || item.title} size="sm" />
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-[13.5px] font-extrabold">
+                    <span className="line-clamp-2 text-[13.5px] font-extrabold wrap-anywhere">
                       {kind.title(item)}
                     </span>
                     <span className="truncate text-[12px] text-secondary-foreground">

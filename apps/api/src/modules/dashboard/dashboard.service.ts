@@ -87,8 +87,14 @@ export const dashboardService = {
     // The moves that still stand. A move back (screening, then applied again two seconds later)
     // undoes the moves to the stages it went back past, and a return to a stage already reached is
     // not a new step. Closing (rejected, archived) undoes nothing; reopening undoes the closing.
+    // "Added" always opens the history, even when it is dated after a move: a vacancy added
+    // today with the application dated three days ago (an agent's move_vacancy, a corrected
+    // date) did not go back to the first stage on being added.
     const keptMoves = (moves: VacancyEvent[]) =>
-      moves.reduce<VacancyEvent[]>((kept, move) => {
+      [
+        ...moves.filter((move) => move.type === 'created'),
+        ...moves.filter((move) => move.type !== 'created'),
+      ].reduce<VacancyEvent[]>((kept, move) => {
         const position = progressPosition(move.stageId);
 
         if (position === -1) {

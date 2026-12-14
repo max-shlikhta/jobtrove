@@ -45,16 +45,18 @@ const CHIP_TONES = {
 };
 
 // A small fact on a card: salary, format, a technology.
-export const Chip = ({ children, icon, tone = 'plain', className }: ChipProps) => (
+export const Chip = ({ children, icon, tone = 'plain', className, title }: ChipProps) => (
   <span
+    title={title}
     className={cx(
-      'inline-flex h-6 items-center gap-[5px] rounded-lg px-2 text-xs font-bold whitespace-nowrap',
+      'inline-flex h-6 max-w-full min-w-0 items-center gap-[5px] rounded-lg px-2 text-xs font-bold whitespace-nowrap',
       CHIP_TONES[tone],
       className,
     )}
   >
-    {icon && <Icon name={icon} size={13} strokeWidth={2.2} />}
-    {children}
+    {icon && <Icon name={icon} size={13} strokeWidth={2.2} className="shrink-0" />}
+    {/* A long label (several cities) is cut with an ellipsis instead of leaving the card. */}
+    <span className="min-w-0 truncate">{children}</span>
   </span>
 );
 

@@ -263,6 +263,22 @@ describe('design v2', () => {
     assert.equal(typeof after.averageResponseDays, 'number');
   });
 
+  it('counts an application dated before the vacancy was added in the funnel', async () => {
+    // An agent adds the vacancy today, then moves it to "applied" dated three days ago.
+    const { body } = await request('/api/v1/vacancies', { method: 'POST', body: vacancy });
+    const id = body.data.id as string;
+    const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+    await request(`/api/v1/vacancies/${id}/stage`, {
+      method: 'POST',
+      body: { stageId: await stageId('applied'), occurredAt: threeDaysAgo },
+    });
+
+    const data = (await request('/api/v1/dashboard')).body.data;
+    assert.equal(data.funnels.month[0].count, 1);
+    assert.equal(data.funnels.all[0].count, 1);
+    assert.equal(data.funnel[0].count, 1);
+  });
+
   it('shows a next step booked as an interview once, in the calendar and the dashboard', async () => {
     const at = new Date(Date.now() + 2 * 86_400_000);
     at.setUTCSeconds(0, 0);

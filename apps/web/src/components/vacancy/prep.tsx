@@ -34,6 +34,8 @@ export const Prep = ({ vacancy, stage, onSaved }: PrepProps) => {
     (idea) => !items.some((item) => item.text === idea),
   );
   const done = items.filter((item) => item.done).length;
+  // The item whose text is being changed in place.
+  const [editing, setEditing] = useState<number | null>(null);
 
   const save = async (next: PrepItem[]) => {
     setItems(next);
@@ -46,6 +48,15 @@ export const Prep = ({ vacancy, stage, onSaved }: PrepProps) => {
     } catch (caught) {
       setError(caught);
       setItems(vacancy.prep);
+    }
+  };
+
+  const rename = (index: number, value: string) => {
+    const next = value.trim();
+    setEditing(null);
+
+    if (next && next !== items[index]?.text) {
+      void save(items.map((one, at) => (at === index ? { ...one, text: next } : one)));
     }
   };
 
@@ -86,14 +97,42 @@ export const Prep = ({ vacancy, stage, onSaved }: PrepProps) => {
                   );
                 }}
               />
-              <span
-                className={cx(
-                  'min-w-0 flex-1 text-[14px] font-semibold',
-                  item.done && 'text-muted-foreground line-through',
-                )}
-              >
-                {item.text}
-              </span>
+              {editing === index ? (
+                <Input
+                  aria-label={t('editItem', { item: item.text })}
+                  autoFocus
+                  maxLength={200}
+                  defaultValue={item.text}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                      event.preventDefault();
+                      event.currentTarget.blur();
+                    }
+
+                    if (event.key === 'Escape') {
+                      setEditing(null);
+                    }
+                  }}
+                  onBlur={(event) => {
+                    rename(index, event.currentTarget.value);
+                  }}
+                  className="h-10! min-w-0 flex-1 text-[14px]"
+                />
+              ) : (
+                <button
+                  type="button"
+                  title={t('editItem', { item: item.text })}
+                  onClick={() => {
+                    setEditing(index);
+                  }}
+                  className={cx(
+                    'min-w-0 flex-1 cursor-text text-left text-[14px] font-semibold wrap-anywhere',
+                    item.done && 'text-muted-foreground line-through',
+                  )}
+                >
+                  {item.text}
+                </button>
+              )}
               <IconButton
                 icon="close"
                 label={t('remove', { item: item.text })}

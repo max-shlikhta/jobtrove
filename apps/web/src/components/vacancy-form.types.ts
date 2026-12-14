@@ -15,6 +15,8 @@ export type VacancyFormProps = {
 
 export type Draft = {
   url: string;
+  source: string;
+  employment: string;
   title: string;
   companyName: string;
   companyWebsite: string;

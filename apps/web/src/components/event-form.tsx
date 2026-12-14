@@ -69,6 +69,24 @@ export const EventForm = ({
     }
   };
 
+  const remove = async () => {
+    if (!event || !window.confirm(t('confirmDelete', { title: event.title }))) {
+      return;
+    }
+
+    setBusy(true);
+    setError(null);
+
+    try {
+      await api(`/vacancies/${vacancyId}/events/${event.id}`, { method: 'DELETE' });
+      onSaved();
+    } catch (caught) {
+      setError(caught);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const formId = `event-${event?.id ?? 'new'}`;
   const isMeeting = type === 'interview';
 
@@ -79,6 +97,17 @@ export const EventForm = ({
       onClose={onClose}
       footer={
         <>
+          {event && (
+            <Button
+              variant="danger"
+              icon="trash"
+              disabled={busy}
+              onClick={() => void remove()}
+              className="mr-auto"
+            >
+              {t('delete')}
+            </Button>
+          )}
           <Button variant="secondary" onClick={onClose}>
             {t('cancel')}
           </Button>

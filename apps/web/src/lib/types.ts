@@ -55,6 +55,8 @@ export type ApiToken = {
   lastUsedAt: string | null;
   // Made by an app connected through OAuth (an MCP connector), not by the person.
   viaOAuth: boolean;
+  // When a personal key stops working; null for a connector's key, which has no end.
+  expiresAt: string | null;
   createdAt: string;
 };
 

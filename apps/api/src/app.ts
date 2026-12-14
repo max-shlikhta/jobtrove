@@ -17,14 +17,15 @@ export const createApp = () => {
   app.set('trust proxy', env.TRUST_PROXY);
 
   app.use(requestLogger);
-  app.use(express.json({ limit: '1mb' }));
 
   app.use('/health', healthRouter);
   // The calendar feed is read by calendar apps without a session or an Origin.
   app.use('/api/v1/calendar/feed', calendarFeedRouter);
-  // AI agents sign in with a personal key instead of the session cookie.
+  // AI agents sign in with a key instead of the session cookie. They read their own bodies, after
+  // the key is checked, because a file sent as base64 is larger than the app's own limit.
   app.use('/api/v1/agent', agentRouter);
   app.use('/api/v1/mcp', mcpRouter);
+  app.use(express.json({ limit: '1mb' }));
   // OAuth for MCP connectors (Claude, ChatGPT): discovery, registration, sign-in, token.
   app.use('/.well-known', wellKnownRouter);
   app.use('/api/v1/oauth', oauthRouter);

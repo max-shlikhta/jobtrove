@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { isLiveToken } from '@/lib/api-tokens';
 import { useFormat } from '@/lib/format';
 import { Icon } from '../icon';
 import { cx } from '../ui';
@@ -13,9 +14,10 @@ const AGENTS = ['Claude', 'ChatGPT', 'Claude Code', 'Cursor', 'Codex'];
 export const AgentsHero = ({ agents }: AgentsHeroProps) => {
   const t = useTranslations('integrationsPage');
   const format = useFormat();
-  const connected = (agents?.length ?? 0) > 0;
-  const connectors = agents?.filter((token) => token.viaOAuth).length ?? 0;
-  const keys = (agents?.length ?? 0) - connectors;
+  const live = agents?.filter((token) => isLiveToken(token)) ?? [];
+  const connected = live.length > 0;
+  const connectors = live.filter((token) => token.viaOAuth).length;
+  const keys = live.length - connectors;
   const lastUsed = agents
     ?.map((token) => token.lastUsedAt)
     .filter((value): value is string => value !== null)

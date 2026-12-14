@@ -156,15 +156,33 @@ Open http://localhost:38580 and create an account. The development copy has its 
 
 ## AI and MCP
 
-Each user creates a personal key in the **AI integrations** section. Only its SHA-256 is stored.
+There are two ways in, both in the **AI integrations** section. Only a key's SHA-256 is stored.
 
-- **MCP server** at `/api/v1/mcp` (Streamable HTTP, stateless). Clients that support OAuth sign
-  in by themselves; others send the key as a bearer token. Tools: `list_stages`,
-  `search_vacancies`, `get_vacancy`, `preview_link`, `add_vacancy_from_url`, `add_vacancy`,
-  `update_vacancy`, `move_vacancy`, `add_note`.
-- **Agent API** at `/api/v1/agent`, described by `/api/v1/agent/openapi.json` (request bodies
-  are generated from the Zod schemas). It never accepts the browser session and cannot delete
-  anything.
+- **MCP server** at `/api/v1/mcp` (Streamable HTTP, stateless). Clients that support OAuth
+  (Claude, ChatGPT, Claude Code) sign in by themselves and get a connector key that does not
+  expire; the person revokes it in the app. A personal key also works here, but gets no delete
+  tools. A connector can do what the app does:
+  read (`list_stages`, `search_vacancies`, `get_vacancy`, `get_overview`, `get_calendar`,
+  `search_everything`, `get_profile`, `preview_link`), add (`add_vacancy_from_url`,
+  `add_vacancy`, `add_note`, `add_contact`, `add_event`, `add_file`), change (`update_vacancy`,
+  `move_vacancy`, `order_vacancies`, `update_note`, `update_contact`, `update_event`,
+  `update_file`, `rename_stage`, `update_profile`) and delete (`delete_vacancy`, `delete_note`,
+  `delete_contact`, `delete_event`, `delete_file`). A delete tool deletes nothing on its first
+  call: it answers what would go and a signed confirmation, valid for 10 minutes, that the agent
+  sends back only after the person has said yes. Passwords, two-factor, keys and Telegram stay
+  in the app.
+- **Agent API** at `/api/v1/agent` for any other agent, described by
+  `/api/v1/agent/openapi.json` (request bodies are generated from the Zod schemas). It signs in
+  only with a personal key (`ofl_…`), never with the browser session or a connector's key. It
+  reads and changes everything the MCP server does, but **deletes nothing**: deleting is only
+  for MCP, with the person's yes.
+- **Personal keys are short-lived.** The person picks 30 minutes, 1, 3 or 8 hours (1 hour by
+  default) when making one; at most 10 work at once. Every agent answer carries
+  `X-Key-Expires-At` and `X-Key-Expires-In` (seconds), and `GET /me` gives `key.expiresAt` and
+  `key.expiresInMinutes`, so the agent warns the person before the end. An ended key answers 401
+  with `details: [{ path: "key", message: "expired" }]`; the agent then asks for a new key. Ended
+  keys stay listed, marked, for a day and are then removed. The instruction copied for the agent
+  (`agentPrompt.text` in `locales/<lang>.json`) says all this and includes the end time.
 - **Inbox.** A JSON file dropped into `inbox/` becomes a vacancy within seconds; see
   [inbox/README.md](inbox/README.md).
 

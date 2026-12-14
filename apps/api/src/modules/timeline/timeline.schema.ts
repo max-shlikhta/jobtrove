@@ -26,3 +26,6 @@ export const updateEventSchema = z
   .strictObject(fields)
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'Nothing to change');
+
+export type CreateEventInput = z.output<typeof createEventSchema>;
+export type UpdateEventInput = z.output<typeof updateEventSchema>;
