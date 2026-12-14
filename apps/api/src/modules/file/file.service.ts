@@ -47,7 +47,8 @@ export const fileService = {
   ) => {
     const vacancy = await vacancyService.findOwned(userId, vacancyId);
 
-    if (content.length === 0) {
+    // Only raw bytes are a file: a parsed body (a string, an array) never is.
+    if (!(content instanceof Buffer) || Array.isArray(content) || content.length === 0) {
       throw new AppError('VALIDATION_ERROR', 'Invalid request', [
         { path: 'file', message: 'Must not be empty' },
       ]);
