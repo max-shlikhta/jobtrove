@@ -17,7 +17,7 @@
     "user:create": "tsx scripts/create-user.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "express": "^5.2.1",
     "pg": "^8.23.1",
     "pg-connection-string": "^2.14.1",
@@ -27,9 +27,9 @@
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.5",
     "@types/pg": "^8.23.1",
-    "tsx": "^4.23.5",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   }
 }
